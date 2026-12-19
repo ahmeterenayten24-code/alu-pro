@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALU PRO İmalat</title>
+<meta name="claude:search" content="Alüminyum doğrama, kompozit kaset kaplama ve giydirme cephe imalat programı. Marka ve seri seçilip ölçü girilince görünüş çizimi, 3D model, kesim listesi, boy optimizasyonu, cam ve aksesuar listesi ile maliyet otomatik çıkar; DXF, CSV ve PDF imalat föyü alınır. Masaüstü uygulaması olarak kurulabilir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1012">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ALU PRO">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+</head>
+<body>
+<header class="top">
+  <div class="logo">ALU<b>·</b>PRO</div>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-v="dog" aria-selected="true">Doğrama</button>
+    <button role="tab" data-v="kmp">Kompozit kaplama</button>
+    <button role="tab" data-v="gc">Giydirme cephe</button>
+    <button role="tab" data-v="lib">Profil kütüphanesi</button>
+    <button role="tab" data-v="set">Fiyat ve ayarlar</button>
+  </nav>
+  <div class="sp"></div>
+  <input id="projAd" placeholder="Proje / müşteri adı" aria-label="Proje adı">
+  <button class="btn" id="bKaydet">Kaydet</button>
+  <button class="btn" id="bAc">Projeler</button>
+  <button class="btn pri" id="bInst" hidden>Uygulamayı yükle</button>
+</header>
+
+<!-- ================= DOĞRAMA ================= -->
+<section class="view on" id="v-dog">
+ <div class="grid">
+  <aside>
+   <div class="card">
+    <h3>Pozlar <span><button class="btn sm" id="pYeni">+ Yeni</button> <button class="btn sm" id="pKop">Kopyala</button> <button class="btn sm" id="pSil">Sil</button></span></h3>
+    <div class="pozlist" id="pozList"></div>
+   </div>
+   <div class="card">
+    <h3>Poz bilgisi</h3>
+    <div class="row3"><label>Poz<input id="d_poz"></label><label>Adet<input id="d_adet" type="number" min="1"></label><label>Renk<input id="d_renk" placeholder="RAL 7016"></label></div>
+    <label class="mt">Açıklama<input id="d_ad" placeholder="Salon penceresi"></label>
+    <div class="row2 mt"><label>Marka<select id="d_marka"></select></label><label>Seri<select id="d_seri"></select></label></div>
+    <div id="d_seriInfo" class="mt"></div>
+    <div class="row2 mt"><label>Tip<select id="d_mod"><option value="grid">Menteşeli / kapı</option><option value="surme">Sürme</option></select></label><label>Cam<select id="d_cam"></select></label></div>
+    <div class="row2 mt"><label>Dış en (mm)<input id="d_W" type="number"></label><label>Dış boy (mm)<input id="d_H" type="number"></label></div>
+   </div>
+   <div class="card" id="gridCard">
+    <h3>Bölmeler <button class="btn sm" id="gAddCol">+ Sütun</button></h3>
+    <div class="presets" id="presets"></div>
+    <div id="gEdit"></div>
+    <label class="mt" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="d_esik" style="width:auto;min-height:0"> Kapı altında eşik</label>
+   </div>
+   <div class="card" id="surCard" hidden>
+    <h3>Sürme</h3>
+    <div class="row2"><label>Kanat sayısı<select id="d_kanat"><option>2</option><option>3</option><option>4</option><option>6</option></select></label><label>Ray sayısı<select id="d_ray"><option>2</option><option>3</option></select></label></div>
+   </div>
+  </aside>
+  <main>
+   <div class="kpis" id="dKpi"></div>
+   <div id="dNotes"></div>
+   <div class="subtabs" id="dSub">
+    <button data-p="ciz" aria-selected="true">Çizim</button><button data-p="3d">3D</button><button data-p="kes">Kesim listesi</button><button data-p="opt">Boy optimizasyonu</button><button data-p="cam">Cam</button><button data-p="aks">Aksesuar</button><button data-p="mal">Maliyet</button>
+    <label style="display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px"><input type="checkbox" id="dTum" style="width:auto;min-height:0"> Tüm pozlar</label>
+   </div>
+   <div class="pane on" data-p="ciz"><div id="dDraw"></div></div>
+   <div class="pane" data-p="3d"><div class="v3d" id="d3d"><span class="hint">Sürükle: döndür · tekerlek/çimdik: yakınlaş · sağ tık: kaydır</span></div></div>
+   <div class="pane" data-p="kes"><div id="dKes"></div></div>
+   <div class="pane" data-p="opt"><div id="dOpt"></div></div>
+   <div class="pane" data-p="cam"><div id="dCam"></div></div>
+   <div class="pane" data-p="aks"><div id="dAks"></div></div>
+   <div class="pane" data-p="mal"><div id="dMal"></div></div>
+   <div class="card mt"><h3>Çıktı al</h3><div class="presets">
+    <button class="btn dk" id="xDxf">DXF (AutoCAD)</button><button class="btn" id="xKes">Kesim listesi CSV</button><button class="btn" id="xCam">Cam siparişi CSV</button><button class="btn" id="xSip">Malzeme sipariş listesi CSV</button><button class="btn" id="xPdf">İmalat föyü PDF</button><button class="btn" id="xJson">Proje dosyası (JSON)</button><button class="btn" id="xImp">Proje içe aktar</button>
+   </div><input type="file" id="fImp" accept=".json" hidden></div>
+  </main>
+ </div>
+</section>
+
+<!-- ================= KOMPOZİT ================= -->
+<section class="view" id="v-kmp">
+ <div class="grid">
+  <aside>
+   <div class="card"><h3>Cephe</h3>
+    <div class="row2"><label>En (mm)<input id="k_W" type="number"></label><label>Yükseklik (mm)<input id="k_H" type="number"></label></div>
+    <h3 class="mt">Kaset modülü</h3>
+    <div class="row2"><label>Kaset eni<input id="k_pw" type="number"></label><label>Kaset boyu<input id="k_ph" type="number"></label></div>
+    <div class="row2 mt"><label>Derz<input id="k_derz" type="number"></label><label>Askı payı (üst/alt)<input id="k_aski" type="number"></label></div><div class="row2 mt"><label>Büküm yan<input id="k_bukum" type="number"></label><label>Büküm üst/alt<input id="k_bukumUA" type="number"></label></div>
+    <label class="mt">Bölme<select id="k_bolme"><option value="modul">Modül + kalan (son kaset kesik)</option><option value="esit">Eşit böl (hepsi aynı ölçü)</option></select></label>
+   </div>
+   <div class="card"><h3>Levha</h3>
+    <label>Marka<select id="k_marka"></select></label>
+    <div class="row3 mt"><label>Levha eni<select id="k_LWs"></select></label><label>Levha boyu<input id="k_LH" type="number"></label><label>Kalınlık<select id="k_kal"><option>3</option><option selected>4</option><option>6</option></select></label></div>
+    <div class="row3 mt"><label>kg/m²<input id="k_kgm2" type="number" step="0.01"></label><label>Freze payı<input id="k_kp" type="number"></label><label>Levha kenarı<input id="k_kenar" type="number"></label></div>
+    <label class="mt" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="k_yon" style="width:auto;min-height:0"> Desen/yön sabit (döndürme yok — metalik renkler)</label>
+   </div>
+   <div class="card"><h3>Alt konstrüksiyon</h3>
+    <div class="row3"><label>Dikme aralığı<input id="k_dA" type="number"></label><label>Konsol aralığı<input id="k_kA" type="number"></label><label>Dikme boyu<input id="k_dB" type="number"></label></div>
+   </div>
+   <div class="card"><h3>Boşluklar (pencere/kapı) <button class="btn sm" id="kAddB">+ Boşluk</button></h3>
+    <p style="font-size:12px;color:var(--mute);margin:0 0 6px">x: soldan, y: alttan (mm)</p><div id="kBos"></div></div>
+  </aside>
+  <main>
+   <div class="kpis" id="kKpi"></div><div id="kNotes"></div>
+   <div class="subtabs" id="kSub"><button data-p="ciz" aria-selected="true">Görünüş</button><button data-p="3d">3D</button><button data-p="tip">Kaset listesi / açınım</button><button data-p="lev">Levha yerleşimi</button><button data-p="mlz">Malzeme</button></div>
+   <div class="pane on" data-p="ciz"><div id="kDraw"></div></div>
+   <div class="pane" data-p="3d"><div class="v3d" id="k3d"><span class="hint">Sürükle: döndür · tekerlek: yakınlaş</span></div></div>
+   <div class="pane" data-p="tip"><div id="kTip"></div><div id="kAcin" class="mt"></div></div>
+   <div class="pane" data-p="lev"><div id="kLev"></div></div>
+   <div class="pane" data-p="mlz"><div id="kMlz"></div></div>
+   <div class="card mt"><h3>Çıktı al</h3><div class="presets"><button class="btn dk" id="kxDxf">DXF (görünüş + açınımlar)</button><button class="btn" id="kxCsv">Kaset listesi CSV</button><button class="btn" id="kxPdf">İmalat föyü PDF</button></div></div>
+  </main>
+ </div>
+</section>
+
+<!-- ================= GİYDİRME CEPHE ================= -->
+<section class="view" id="v-gc">
+ <div class="grid">
+  <aside>
+   <div class="card"><h3>Sistem</h3>
+    <div class="row2"><label>Marka<select id="c_marka"></select></label><label>Seri<select id="c_seri"></select></label></div>
+    <div id="c_seriInfo" class="mt"></div>
+    <div class="row2 mt"><label>Sistem<select id="c_sis"><option value="kapakli">Kapaklı (baskı + kapak)</option><option value="silikon">Silikon (yapısal)</option></select></label><label>Cam<select id="c_cam"></select></label></div>
+   </div>
+   <div class="card"><h3>Ölçüler</h3>
+    <div class="row2"><label>Cephe eni<input id="c_W" type="number"></label><label>Cephe yüksekliği<input id="c_H" type="number"></label></div>
+    <div class="row2 mt"><label>Dikme aks aralığı (yaklaşık)<input id="c_aks" type="number"></label><label>Kayıt aralığı (yaklaşık)<input id="c_kay" type="number"></label></div>
+    <label class="mt">Aks aralıkları listesi (ops.)<input id="c_aksL" placeholder="1200 1500 1500 1200"></label>
+    <label class="mt">Kayıt aralıkları, alttan (ops.)<input id="c_kayL" placeholder="900 2100 900 2100"></label>
+    <div class="row2 mt"><label>Kat yüksekliği (dikme ek)<input id="c_kat" type="number"></label><label>Açılır bölmeler<input id="c_ac" placeholder="2.2, 4.2"></label></div>
+   </div>
+  </aside>
+  <main>
+   <div class="kpis" id="cKpi"></div><div id="cNotes"></div>
+   <div class="subtabs" id="cSub"><button data-p="ciz" aria-selected="true">Görünüş</button><button data-p="3d">3D</button><button data-p="kes">Kesim listesi</button><button data-p="opt">Boy optimizasyonu</button><button data-p="cam">Cam</button><button data-p="aks">Aksesuar</button></div>
+   <div class="pane on" data-p="ciz"><div id="cDraw"></div></div>
+   <div class="pane" data-p="3d"><div class="v3d" id="c3d"><span class="hint">Sürükle: döndür · tekerlek: yakınlaş</span></div></div>
+   <div class="pane" data-p="kes"><div id="cKes"></div></div>
+   <div class="pane" data-p="opt"><div id="cOpt"></div></div>
+   <div class="pane" data-p="cam"><div id="cCam"></div></div>
+   <div class="pane" data-p="aks"><div id="cAks"></div></div>
+   <div class="card mt"><h3>Çıktı al</h3><div class="presets"><button class="btn dk" id="cxDxf">DXF</button><button class="btn" id="cxKes">Kesim CSV</button><button class="btn" id="cxCam">Cam siparişi CSV</button><button class="btn" id="cxPdf">İmalat föyü PDF</button></div></div>
+  </main>
+ </div>
+</section>
+
+<!-- ================= KÜTÜPHANE ================= -->
+<section class="view" id="v-lib">
+ <div class="info">Seri değerleri araştırma ajanlarının üretici sayfalarından topladığı verilerdir. <span class="badge katalog">katalog</span> üretici sayfasında açık yazıyor · <span class="badge kismi">kısmi</span> dolaylı kaynak, eksik alanlar var · <span class="badge varsayilan">varsayılan</span> atölye varsayımı. Boş alanlarda program genel varsayılanı kullanır ve uyarır. <b>Kesim düşümleri (bindirme, cam payı) üretici kesit kataloğundan girilmeden imalata geçme.</b></div>
+ <div class="libgrid">
+  <div class="card"><h3>Seriler <button class="btn sm" id="lYeni">+ Yeni seri</button></h3><input id="lAra" placeholder="Ara: Asaş, Zahit, sürme…" class="mb"><div class="serlist mt" id="lList"></div></div>
+  <div class="card" id="lEdit"></div>
+ </div>
+</section>
+
+<!-- ================= AYARLAR ================= -->
+<section class="view" id="v-set">
+ <div class="grid">
+  <div class="card"><h3>İmalat ayarları</h3>
+   <div class="row2"><label>Testere payı (mm)<input id="s_kerf" type="number"></label><label>Uç temizleme (mm)<input id="s_uc" type="number"></label></div>
+   <label class="mt">Firma adı (föy başlığı)<input id="s_firma"></label>
+   <h3 class="mt">Birim fiyatlar</h3>
+   <div class="row2"><label>Profil ₺/kg<input id="s_alkg" type="number"></label><label>İşçilik ₺/m²<input id="s_isc" type="number"></label></div>
+   <div class="row2 mt"><label>Kompozit levha ₺/m²<input id="s_levm2" type="number"></label><label>Kompozit montaj ₺/m²<input id="s_kmont" type="number"></label></div>
+  </div>
+  <div class="card" style="grid-column:1/-1"><h3>Aksesuar şablonu <button class="btn sm" id="sSabReset">Varsayılana dön</button></h3><p style="font-size:12.5px;color:var(--mute);margin:0 0 6px">Her açılım tipine giden aksesuarlar ve adet formülü. Formülde <b>kw</b> = kanat eni, <b>kh</b> = kanat boyu (mm), <b>kg</b> = kanat ağırlığı. Örnek: <code>kh &gt; 1800 ? 4 : 3</code>. Firmanın kullandığı aksesuar setine göre düzenle.</p><div id="sSab" class="pf" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))"></div></div>
+  <div class="card"><h3>Cam fiyatları (₺/m²)</h3><div id="sCam" class="pf"></div><h3 class="mt">Aksesuar birim fiyatları (₺)</h3><div id="sAks" class="pf"></div></div>
+ </div>
+</section>
+
+<div class="modal" id="mProj"><div class="card"><h3>Projeler <button class="btn sm" id="mKapat">Kapat</button></h3><div id="mList"></div></div></div>
+<div id="fy" aria-hidden="true"></div>
+
+<script src="./three.min.js"></script>
+<script src="./OrbitControls.js"></script>
+<script src="./data.js"></script>
+<script src="./core.js"></script>
+<script src="./dograma.js"></script>
+<script src="./cephe.js"></script>
+<script src="./view3d.js"></script>
+<script src="./app.js"></script>
+<script>
+// Çevrimdışı çalışma + yükleme düğmesi
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+let dp = null; const bi = document.getElementById('bInst');
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); dp = e; bi.hidden = false; bi.onclick = async () => { dp.prompt(); await dp.userChoice; dp = null; bi.hidden = true; }; });
+const iosSA = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+if (/iPhone|iPad/.test(navigator.userAgent) && !iosSA) { bi.hidden = false; bi.textContent = 'Telefona kur'; bi.onclick = () => window.AP.toast('Safari: Paylaş ⬆︎ → "Ana Ekrana Ekle"'); }
+</script>
+</body>
+</html>
