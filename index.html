@@ -57,6 +57,10 @@
     <div id="gEdit"></div>
     <label class="mt" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="d_esik" style="width:auto;min-height:0"> Kapı altında eşik</label>
    </div>
+   <div class="card"><h3>Adaptör / ek profiller</h3>
+    <div class="row2"><label>Duvar kalınlığı (kasa genişletme)<input id="d_duvarKal" type="number" placeholder="0 = yok"></label><label>Denizlik yan dönüşü<input id="d_denizlikDonus" type="number" placeholder="0 = yok"></label></div>
+    <div class="row2 mt"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="d_birSol" style="width:auto;min-height:0"> Solda birleşim adaptörü</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="d_birSag" style="width:auto;min-height:0"> Sağda birleşim adaptörü</label></div>
+   </div>
    <div class="card" id="surCard" hidden>
     <h3>Sürme</h3>
     <div class="row2"><label>Kanat sayısı<select id="d_kanat"><option>2</option><option>3</option><option>4</option><option>6</option></select></label><label>Ray sayısı<select id="d_ray"><option>2</option><option>3</option></select></label></div>
@@ -66,7 +70,7 @@
    <div class="kpis" id="dKpi"></div>
    <div id="dNotes"></div>
    <div class="subtabs" id="dSub">
-    <button data-p="ciz" aria-selected="true">Çizim</button><button data-p="3d">3D</button><button data-p="kes">Kesim listesi</button><button data-p="opt">Boy optimizasyonu</button><button data-p="cam">Cam</button><button data-p="aks">Aksesuar</button><button data-p="mal">Maliyet</button>
+    <button data-p="ciz" aria-selected="true">Çizim</button><button data-p="3d">3D</button><button data-p="kes">Kesim listesi</button><button data-p="opt">Boy optimizasyonu</button><button data-p="cam">Cam</button><button data-p="kan">Kanat ölçüleri</button><button data-p="ada">Adaptör</button><button data-p="aks">Aksesuar</button><button data-p="mal">Maliyet</button>
     <label style="display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px"><input type="checkbox" id="dTum" style="width:auto;min-height:0"> Tüm pozlar</label>
    </div>
    <div class="pane on" data-p="ciz"><div id="dDraw"></div></div>
@@ -75,6 +79,8 @@
    <div class="pane" data-p="opt"><div id="dOpt"></div></div>
    <div class="pane" data-p="cam"><div id="dCam"></div></div>
    <div class="pane" data-p="aks"><div id="dAks"></div></div>
+   <div class="pane" data-p="kan"><div id="dKan"></div></div>
+   <div class="pane" data-p="ada"><div id="dAda"></div></div>
    <div class="pane" data-p="mal"><div id="dMal"></div></div>
    <div class="card mt"><h3>Çıktı al</h3><div class="presets">
     <button class="btn dk" id="xDxf">DXF (AutoCAD)</button><button class="btn" id="xKes">Kesim listesi CSV</button><button class="btn" id="xCam">Cam siparişi CSV</button><button class="btn" id="xSip">Malzeme sipariş listesi CSV</button><button class="btn" id="xPdf">İmalat föyü PDF</button><button class="btn" id="xJson">Proje dosyası (JSON)</button><button class="btn" id="xImp">Proje içe aktar</button>
@@ -87,6 +93,11 @@
 <section class="view" id="v-kmp">
  <div class="grid">
   <aside>
+   <div class="card"><h3>Kaplama sistemi</h3>
+    <label>Sistem<select id="k_sistem"><option value="kaset">Kaset (bükümlü, askılı)</option><option value="hprofil">H profilli düz levha (H + vida + silikon)</option><option value="percin">Perçinli / vidalı düz levha</option></select></label>
+    <div class="row3 mt" id="kHrow"><label>H yuva derinliği<input id="k_hYuva" type="number"></label><label>Levha toleransı<input id="k_hTol" type="number"></label><label>Maks. sipariş boyu<input id="k_LHmax" type="number"></label></div>
+    <label class="mt" id="kDerzRow">Derz tipi (kaset)<select id="k_derzTip"><option value="acik">Açık derz (arkası EPDM bant)</option><option value="fitil">Kapalı derz – fitilli</option><option value="silikon">Kapalı derz – silikonlu</option></select></label>
+   </div>
    <div class="card"><h3>Cephe</h3>
     <div class="row2"><label>En (mm)<input id="k_W" type="number"></label><label>Yükseklik (mm)<input id="k_H" type="number"></label></div>
     <h3 class="mt">Kaset modülü</h3>
@@ -108,9 +119,10 @@
   </aside>
   <main>
    <div class="kpis" id="kKpi"></div><div id="kNotes"></div>
-   <div class="subtabs" id="kSub"><button data-p="ciz" aria-selected="true">Görünüş</button><button data-p="3d">3D</button><button data-p="tip">Kaset listesi / açınım</button><button data-p="lev">Levha yerleşimi</button><button data-p="mlz">Malzeme</button></div>
+   <div class="subtabs" id="kSub"><button data-p="ciz" aria-selected="true">Görünüş / derz planı</button><button data-p="mod">Firesiz modül önerisi</button><button data-p="3d">3D</button><button data-p="tip">Kaset listesi / açınım</button><button data-p="lev">Levha yerleşimi</button><button data-p="mlz">Malzeme</button></div>
    <div class="pane on" data-p="ciz"><div id="kDraw"></div></div>
    <div class="pane" data-p="3d"><div class="v3d" id="k3d"><span class="hint">Sürükle: döndür · tekerlek: yakınlaş</span></div></div>
+   <div class="pane" data-p="mod"><div id="kMod"></div></div>
    <div class="pane" data-p="tip"><div id="kTip"></div><div id="kAcin" class="mt"></div></div>
    <div class="pane" data-p="lev"><div id="kLev"></div></div>
    <div class="pane" data-p="mlz"><div id="kMlz"></div></div>
@@ -126,7 +138,7 @@
    <div class="card"><h3>Sistem</h3>
     <div class="row2"><label>Marka<select id="c_marka"></select></label><label>Seri<select id="c_seri"></select></label></div>
     <div id="c_seriInfo" class="mt"></div>
-    <div class="row2 mt"><label>Sistem<select id="c_sis"><option value="kapakli">Kapaklı (baskı + kapak)</option><option value="silikon">Silikon (yapısal)</option></select></label><label>Cam<select id="c_cam"></select></label></div>
+    <div class="row2 mt"><label>Sistem<select id="c_sis"><option value="kapakli">Kapaklı (baskı + kapak)</option><option value="yariDikey">Yarı kapaklı – dikey kapaklı</option><option value="yariYatay">Yarı kapaklı – yatay kapaklı</option><option value="silikon">Silikon (yapısal)</option><option value="kasetli">Cam kasetli (silikon kaset)</option></select></label><label>Cam<select id="c_cam"></select></label></div>
    </div>
    <div class="card"><h3>Ölçüler</h3>
     <div class="row2"><label>Cephe eni<input id="c_W" type="number"></label><label>Cephe yüksekliği<input id="c_H" type="number"></label></div>
@@ -155,7 +167,7 @@
  <div class="info">Seri değerleri araştırma ajanlarının üretici sayfalarından topladığı verilerdir. <span class="badge katalog">katalog</span> üretici sayfasında açık yazıyor · <span class="badge kismi">kısmi</span> dolaylı kaynak, eksik alanlar var · <span class="badge varsayilan">varsayılan</span> atölye varsayımı. Boş alanlarda program genel varsayılanı kullanır ve uyarır. <b>Kesim düşümleri (bindirme, cam payı) üretici kesit kataloğundan girilmeden imalata geçme.</b></div>
  <div class="libgrid">
   <div class="card"><h3>Seriler <button class="btn sm" id="lYeni">+ Yeni seri</button></h3><input id="lAra" placeholder="Ara: Asaş, Zahit, sürme…" class="mb"><div class="serlist mt" id="lList"></div></div>
-  <div class="card" id="lEdit"></div>
+  <div><div class="card" id="lEdit"></div><div class="card" id="lKal"></div></div>
  </div>
 </section>
 

@@ -7,14 +7,14 @@
     { ad: '44.2+16+6 lamine', t: 14.8 }, { ad: '4+16+4+16+4 üçlü', t: 12 }, { ad: '6 tek cam', t: 6 }, { ad: '8 temperli', t: 8 }, { ad: '10 temperli', t: 10 }
   ];
   const AKS_AD = ['Kasa köşe takozu (gönye)', 'Kanat köşe takozu (gönye)', 'Kayıt bağlantı parçası', 'Cam takozu', 'Pencere menteşesi', 'Pencere kolu', 'Vasistas makas seti', 'Çift açılım aksesuar seti', 'Kapı menteşesi', 'Kapı kilidi', 'Kapı kolu takımı', 'Kapı kapatıcı (ops.)', 'Kanat contası (m)', 'Cam contası (m)', 'Sürme tekerleği', 'Sürme kilit/kol', 'Fırça conta (m)', 'Ray/kasa drenaj kapağı'];
-  const PNAME = { kasaD: 'Kasa derinliği', kanatD: 'Kanat derinliği', kasaG: 'Kasa görünür genişlik', kanatG: 'Kanat görünür genişlik', kayitG: 'Kayıt görünür genişlik', bindirme: 'Kanat–kasa bindirmesi (her kenar)', kanatCam: 'Kanat camı farkı (cam − kanat iç)', sabitCam: 'Sabit cam farkı (cam − net açıklık)', citaG: 'Çıta yüksekliği', kayitPay: 'Kayıt kesim farkı', kapiKanatG: 'Kapı kanadı görünür genişlik', camMin: 'Cam kalınlığı min', camMax: 'Cam kalınlığı max', uf: 'Uf (W/m²K)', maxKanatW: 'Maks. kanat eni', maxKanatH: 'Maks. kanat boyu', maxKanatAgirlik: 'Maks. kanat ağırlığı (kg)', boy: 'Profil boyu (mm)', yanPay: 'Sürme kanat yan payı', ortaBindirme: 'Sürme orta bindirme', yukPay: 'Sürme kanat boy farkı', kasaAci: 'Kasa kesim açısı', kanatAci: 'Kanat kesim açısı', dikmeG: 'Dikme görünür genişlik', dikmeD: 'Dikme derinliği', kayitD: 'Kayıt derinliği', camBind: 'Cam kenar bindirmesi (her kenar)', dilatasyon: 'Dikme dilatasyonu', esikH: 'Eşik yüksekliği', kapiAltBosluk: 'Kapı kanadı alt boşluğu', citaAci: 'Çıta kesim açısı (45 / 90)', camTol: 'Cam toleransı (toplam)', kayitBaglanti: 'Ara kayıt bağlantısı (kertme / klips)', kertmePayi: 'Ara kayıt kertme payı (her uç, mm)', etKalinligi: 'Profil et kalınlığı (mm)' };
+  const PNAME = { kasaD: 'Kasa derinliği', kanatD: 'Kanat derinliği', kasaG: 'Kasa görünür genişlik', kanatG: 'Kanat görünür genişlik', kayitG: 'Kayıt görünür genişlik', bindirme: 'Kanat–kasa bindirmesi (her kenar)', kanatCam: 'Kanat camı farkı (cam − kanat iç)', sabitCam: 'Sabit cam farkı (cam − net açıklık)', citaG: 'Çıta yüksekliği', kayitPay: 'Kayıt kesim farkı', kapiKanatG: 'Kapı kanadı görünür genişlik', camMin: 'Cam kalınlığı min', camMax: 'Cam kalınlığı max', uf: 'Uf (W/m²K)', maxKanatW: 'Maks. kanat eni', maxKanatH: 'Maks. kanat boyu', maxKanatAgirlik: 'Maks. kanat ağırlığı (kg)', boy: 'Profil boyu (mm)', yanPay: 'Sürme kanat yan payı', ortaBindirme: 'Sürme orta bindirme', yukPay: 'Sürme kanat boy farkı', kasaAci: 'Kasa kesim açısı', kanatAci: 'Kanat kesim açısı', dikmeG: 'Dikme görünür genişlik', dikmeD: 'Dikme derinliği', kayitD: 'Kayıt derinliği', camBind: 'Cam kenar bindirmesi (her kenar)', dilatasyon: 'Dikme dilatasyonu', esikH: 'Eşik yüksekliği', kapiAltBosluk: 'Kapı kanadı alt boşluğu', citaAci: 'Çıta kesim açısı (45 / 90)', camTol: 'Cam toleransı (toplam)', kayitBaglanti: 'Ara kayıt bağlantısı (kertme / klips)', camYuvasi: 'Kanat cam yuvası (her kenar)', kasaCamYuvasi: 'Kasa/kayıt cam yuvası (her kenar)', camBosluk: 'Cam boşluğu (her kenar)', kasaIcTirnak: 'Kasa iç tırnak', kasaDisTirnak: 'Kasa dış tırnak', kanatIcTirnak: 'Kanat iç tırnak', kanatDisTirnak: 'Kanat dış tırnak', kasaFitilSira: 'Kasa fitili sıra sayısı', kanatFitilSira: 'Kanat fitili sıra sayısı', ortaConta: 'Orta conta (1 = var)', fitilFire: 'Fitil firesi (%)', birlesimAdaptorG: 'Birleşim adaptörü görünür genişlik', kanatYatayG: 'Sürme kanat yatay yüz', kenetG: 'Sürme kenet yüzü', kayitG: 'Kayıt görünür genişlik', kasetIc: 'Cam kaset içe çekme payı', kertmePayi: 'Ara kayıt kertme payı (her uç, mm)', etKalinligi: 'Profil et kalınlığı (mm)' };
   const FIELDS = {
-    menteseli: ['kasaD', 'kanatD', 'kasaG', 'kanatG', 'kayitG', 'bindirme', 'kanatCam', 'sabitCam', 'citaG', 'citaAci', 'kayitBaglanti', 'kertmePayi', 'kayitPay', 'esikH', 'kapiAltBosluk', 'etKalinligi', 'camMin', 'camMax', 'uf', 'maxKanatW', 'maxKanatH', 'maxKanatAgirlik', 'boy'],
-    surme: ['kasaD', 'kanatD', 'kasaG', 'kanatG', 'etKalinligi', 'yanPay', 'ortaBindirme', 'yukPay', 'kanatCam', 'kasaAci', 'kanatAci', 'camMin', 'camMax', 'uf', 'maxKanatAgirlik', 'boy'],
-    giydirme: ['dikmeG', 'dikmeD', 'kayitD', 'etKalinligi', 'camBind', 'camTol', 'dilatasyon', 'camMin', 'camMax', 'uf', 'boy']
+    menteseli: ['kasaD', 'kanatD', 'kasaG', 'kanatG', 'kayitG', 'bindirme', 'kanatCam', 'sabitCam', 'citaG', 'citaAci', 'camYuvasi', 'kasaCamYuvasi', 'camBosluk', 'kayitBaglanti', 'kertmePayi', 'kayitPay', 'esikH', 'kapiAltBosluk', 'birlesimAdaptorG', 'kasaIcTirnak', 'kasaDisTirnak', 'kanatIcTirnak', 'kanatDisTirnak', 'kasaFitilSira', 'kanatFitilSira', 'ortaConta', 'fitilFire', 'etKalinligi', 'camMin', 'camMax', 'uf', 'maxKanatW', 'maxKanatH', 'maxKanatAgirlik', 'boy'],
+    surme: ['kasaD', 'kanatD', 'kasaG', 'kanatG', 'kanatYatayG', 'kenetG', 'etKalinligi', 'yanPay', 'ortaBindirme', 'yukPay', 'kanatCam', 'kasaAci', 'kanatAci', 'camMin', 'camMax', 'uf', 'maxKanatAgirlik', 'boy'],
+    giydirme: ['dikmeG', 'kayitG', 'dikmeD', 'kayitD', 'etKalinligi', 'kasetIc', 'camBind', 'camTol', 'dilatasyon', 'camMin', 'camMax', 'uf', 'boy']
   };
   FIELDS.kapi = [...FIELDS.menteseli, 'kapiKanatG'];
-  const ROLES = { menteseli: ['kasa', 'kanat', 'kayit', 'cita', 'kapiKanat', 'esik'], kapi: ['kasa', 'kanat', 'kayit', 'cita', 'kapiKanat', 'esik'], surme: ['kasa', 'kanat', 'kenet'], giydirme: ['dikme', 'kayit', 'baski', 'kapak'] };
+  const ROLES = { menteseli: ['kasa', 'kanat', 'kayit', 'cita', 'kapiKanat', 'esik', 'adaptor', 'birlesim', 'denizlik'], kapi: ['kasa', 'kanat', 'kayit', 'cita', 'kapiKanat', 'esik', 'adaptor', 'birlesim', 'denizlik'], surme: ['kasa', 'kanat', 'kenet'], giydirme: ['dikme', 'kayit', 'baski', 'kapak', 'kaset'] };
   const GC_DEF = { dikmeG: 50, dikmeD: 150, kayitD: 60, camBind: 15, camTol: 4, dilatasyon: 15, boy: 6000 };
 
   // ---------------- Durum ----------------
@@ -61,6 +61,7 @@
   function loadPozForm() {
     const p = poz();
     ['poz', 'adet', 'renk', 'ad', 'W', 'H'].forEach((k) => ($('d_' + k).value = p[k] ?? ''));
+    $('d_duvarKal').value = p.duvarKal || ''; $('d_denizlikDonus').value = p.denizlikDonus || ''; $('d_birSol').checked = !!p.birSol; $('d_birSag').checked = !!p.birSag;
     $('d_mod').value = p.mod; $('d_esik').checked = p.esik !== false; $('d_kanat').value = p.kanatSayisi || 2; $('d_ray').value = p.ray || 2;
     fillSel($('d_cam'), AP.CAMLAR.map((c) => ({ v: c.ad, t: c.ad })), p.cam);
     fillSeriSel('d', p, p.mod);
@@ -108,6 +109,8 @@
     if (k === 'W' || k === 'H') rescale(p, k, clamp(e.target.value, 300, 20000, e.target, k === 'W' ? 'Dış en' : 'Dış boy'));
     else if (k === 'adet') { p.adet = Math.max(1, Math.round(num(e.target.value, 1))); e.target.value = p.adet; }
     else p[k] = e.target.value; renderAll(); }));
+  ['duvarKal', 'denizlikDonus'].forEach((k) => $('d_' + k).addEventListener('change', (e) => { poz()[k] = Math.max(0, num(e.target.value, 0)); renderAll(); }));
+  ['birSol', 'birSag'].forEach((k) => $('d_' + k).addEventListener('change', (e) => { poz()[k] = e.target.checked ? 1 : 0; renderAll(); }));
   $('d_mod').onchange = (e) => { const p = poz(); p.mod = e.target.value; loadPozForm(); renderAll(); };
   $('d_marka').onchange = (e) => { const p = poz(); p.marka = e.target.value; p.seri = null; fillSeriSel('d', p, p.mod); renderAll(); };
   $('d_seri').onchange = (e) => { const p = poz(); p.seri = e.target.value; $('d_seriInfo').innerHTML = seriBadge(seriById(p.seri)); renderAll(); };
@@ -124,7 +127,11 @@
 
   function aggregate(list) {
     const cuts = [], glass = [], acc = {}; let warn = [], used = new Set(), eksik = new Set(), m2 = 0, kanat = 0; const stocks = {};
+    const kanatlar = [], adaptorler = [];
     for (const { p, res } of list) {
+      (res.cells || []).filter((c) => c.kanat).forEach((c) => kanatlar.push({ poz: p.poz, bolme: 'S' + (c.ci + 1) + '.' + (c.rj + 1), tip: AP.TIPLER[c.tip]?.ad, adet: +p.adet || 1, net: Math.round(c.w) + '×' + Math.round(c.h), kw: c.kanat.w, kh: c.kanat.h, iw: c.kanat.iw, ih: c.kanat.ih, cam: c.cam, kg: c.kanat.kg, prof: c.kanat.prof }));
+      (res.kanatlar || []).forEach((k, i) => kanatlar.push({ poz: p.poz, bolme: 'K' + (i + 1), tip: 'Sürme kanat (ray ' + (k.ray + 1) + ')', adet: +p.adet || 1, net: '-', kw: k.w, kh: k.h, iw: null, ih: null, cam: null, kg: null, prof: '' }));
+      (res.adaptor || []).forEach((a) => adaptorler.push({ poz: p.poz, ...a, adet: a.adet * (+p.adet || 1) }));
       cuts.push(...res.cuts); res.glass.forEach((g) => glass.push({ ...g, cam: p.cam, poz: p.poz }));
       for (const [k, v] of Object.entries(res.acc)) acc[k] = r1((acc[k] || 0) + v * (k.includes('(m)') ? (+p.adet || 1) : (+p.adet || 1)));
       warn = warn.concat(res.warn.map((w) => (list.length > 1 ? p.poz + ': ' : '') + w)); res.used.forEach((u) => used.add(u)); (res.eksik || []).forEach((u) => eksik.add(res.seri.marka + ' ' + res.seri.seri + ': ' + (PNAME[u] || u)));
@@ -136,7 +143,7 @@
     const opt = AP.optimizeAll(merged, (code) => stocks[code] || 6000);
     const kg = opt.reduce((s, g) => s + g.boy * (g.bars[0]?.stock || 6000) / 1000 * (g.kgm || 0), 0);
     const camM2 = glass.reduce((s, g) => s + g.w * g.h / 1e6 * g.adet, 0);
-    return { cuts: merged, glass, acc, warn, used: [...used], eksik: [...eksik], m2, kanat, opt, kg, camM2 };
+    return { kanatlar, adaptorler, cuts: merged, glass, acc, warn, used: [...used], eksik: [...eksik], m2, kanat, opt, kg, camM2 };
   }
 
   function renderDog() {
@@ -164,6 +171,9 @@
     if (pane === 'cam') $('dCam').innerHTML = camTable(A.glass);
     if (pane === 'aks') $('dAks').innerHTML = accTable(A.acc);
     if (pane === 'mal') $('dMal').innerHTML = maliyet(A, list);
+    const tas = A.eksik.length ? '<div class="notes"><b>TASLAK</b> — katalog değeri eksik, ölçüler tahmini.</div>' : '';
+    if (pane === 'kan') $('dKan').innerHTML = tas + (A.kanatlar.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Poz</th><th>Bölme</th><th>Tip</th><th>Adet</th><th>Net açıklık</th><th>Kanat dış (kesim) en × boy</th><th>Kanat iç</th><th>Cam</th><th>Kanat kg</th><th>Profil</th></tr></thead><tbody>${A.kanatlar.map((k) => `<tr><td>${esc(k.poz)}</td><td>${esc(k.bolme)}</td><td>${esc(k.tip)}</td><td class="n">${k.adet}</td><td>${esc(k.net)}</td><td><b>${mmf(k.kw)} × ${mmf(k.kh)}</b></td><td>${k.iw ? mmf(k.iw) + ' × ' + mmf(k.ih) : '-'}</td><td>${k.cam ? mmf(k.cam.w) + ' × ' + mmf(k.cam.h) : '-'}</td><td class="n">${k.kg ? r1(k.kg) : '-'}</td><td>${esc(k.prof)}</td></tr>`).join('')}</tbody></table></div><p style="font-size:12.5px;color:var(--mute)">Kanat dış ölçüsü 45° kesim boyudur (uçtan uca). Kanat iç = dış − 2 × kanat yüzü.</p>` : '<p>Bu pozda açılır kanat yok.</p>');
+    if (pane === 'ada') $('dAda').innerHTML = tas + (A.adaptorler.length ? `<table><thead><tr><th>Poz</th><th>Adaptör</th><th>Ölçü</th><th>Kesim boyu</th><th>Açı</th><th>Adet</th></tr></thead><tbody>${A.adaptorler.map((a) => `<tr><td>${esc(a.poz)}</td><td>${esc(a.tip)}</td><td>${esc(a.olcu)}</td><td class="n"><b>${mmf(a.len)}</b></td><td>${esc(a.aci)}</td><td class="n">${a.adet}</td></tr>`).join('')}</tbody></table>` : '<div class="info">Bu pozda adaptör yok. Soldaki <b>Adaptör / ek profiller</b> kartından duvar kalınlığı (kasa genişletme), denizlik ve birleşim adaptörü ekle.</div>');
     persist();
     return A;
   }
@@ -207,6 +217,7 @@
   const kIds = { W: 'k_W', H: 'k_H', pw: 'k_pw', ph: 'k_ph', derz: 'k_derz', bukum: 'k_bukum', bukumUA: 'k_bukumUA', aski: 'k_aski', LH: 'k_LH', kgm2: 'k_kgm2', kesimPayi: 'k_kp', levhaKenar: 'k_kenar', dikmeAralik: 'k_dA', konsolAralik: 'k_kA', dikmeBoy: 'k_dB' };
   function loadKmpForm() {
     const k = K(); for (const [key, id] of Object.entries(kIds)) $(id).value = k[key];
+    $('k_sistem').value = k.sistem || 'kaset'; $('k_derzTip').value = k.derzTip || 'acik'; $('k_hYuva').value = k.hYuva ?? 12; $('k_hTol').value = k.hTol ?? 2; $('k_LHmax').value = k.LHmax ?? 6800; kSisVis();
     $('k_bolme').value = k.bolme; $('k_yon').checked = !!k.yonSabit; $('k_kal').value = k.kal;
     const lev = AP.LEVHALAR.filter((l) => l.enler?.length);
     fillSel($('k_marka'), [...lev.map((l) => ({ v: l.marka, t: l.marka })), { v: 'Diğer', t: 'Diğer / elle' }], k.marka);
@@ -215,6 +226,10 @@
   function levEnFill() { const k = K(), l = AP.LEVHALAR.find((x) => x.marka === k.marka); const en = l?.enler?.length ? l.enler : [1000, 1250, 1500, 2000]; if (!en.includes(+k.LW)) k.LW = en.includes(1500) ? 1500 : en[0]; fillSel($('k_LWs'), en.map((e) => ({ v: String(e), t: String(e) })), String(k.LW)); }
   const kLim = { W: [300, 100000], H: [300, 60000], pw: [200, 3000], ph: [200, 8000], derz: [0, 100], bukum: [0, 100], bukumUA: [0, 100], aski: [0, 100], LH: [1000, 12000], kgm2: [0, 50], kesimPayi: [0, 30], levhaKenar: [0, 100], dikmeAralik: [200, 2000], konsolAralik: [300, 3000], dikmeBoy: [1000, 7000] };
   for (const [key, id] of Object.entries(kIds)) $(id).addEventListener('change', (e) => { const l = kLim[key] || [0, 1e6]; K()[key] = clamp(e.target.value, l[0], l[1], e.target, e.target.closest('label')?.firstChild?.textContent?.trim() || key); renderAll(); });
+  function kSisVis() { const s = K().sistem || 'kaset'; $('kHrow').style.display = s === 'hprofil' ? '' : 'none'; $('kDerzRow').style.display = s === 'kaset' ? '' : 'none'; document.querySelectorAll('#k_bukum,#k_bukumUA,#k_aski').forEach((e) => (e.closest('label').style.opacity = s === 'kaset' ? 1 : 0.4)); }
+  $('k_sistem').onchange = (e) => { K().sistem = e.target.value; kSisVis(); renderAll(); };
+  $('k_derzTip').onchange = (e) => { K().derzTip = e.target.value; renderAll(); };
+  [['k_hYuva', 'hYuva', 0, 50], ['k_hTol', 'hTol', 0, 10], ['k_LHmax', 'LHmax', 2000, 12000]].forEach(([id, key, lo, hi]) => $(id).addEventListener('change', (e) => { K()[key] = clamp(e.target.value, lo, hi, e.target, key); renderAll(); }));
   $('k_bolme').onchange = (e) => { K().bolme = e.target.value; renderAll(); };
   $('k_yon').onchange = (e) => { K().yonSabit = e.target.checked; renderAll(); };
   $('k_LWs').onchange = (e) => { K().LW = +e.target.value; renderAll(); };
@@ -240,8 +255,10 @@
     }
     if (pane === 'lev') $('kLev').innerHTML = `<p style="font-size:13px;color:var(--mute)">Levha ${res.LW}×${res.LH} mm, freze payı ${k.kesimPayi} mm, ${k.yonSabit ? 'desen yönü sabit' : 'döndürme serbest (↻)'}.</p><div class="sheets">${AP.drawSheets(res)}</div>`;
     if (pane === 'mlz') $('kMlz').innerHTML = accTable(res.acc);
+    if (pane === 'mod') { const op = AP.modulOner(k); $('kMod').innerHTML = `<p style="font-size:13px;color:var(--mute);margin:0 0 8px">Cephe ${k.W}×${k.H} mm, derz ${k.derz} mm, levha eni ${k.LW} mm, fabrikadan en fazla ${k.LHmax || 6800} mm boy. Her seçenekte kasetler eşit ölçü; <b>sipariş levha boyu</b> fabrikaya "ölçüye kesim" verilecek boydur.</p><div class="scroll"><table class="stack"><thead><tr><th>Bölme</th><th>Kaset görünür</th><th>Açınım (levha)</th><th>Levha eni yönünde</th><th>Sipariş levha boyu</th><th>Levha</th><th>Fire</th><th></th></tr></thead><tbody>${op.map((o, i) => `<tr><td>${o.nc} × ${o.nr} = ${o.n}</td><td><b>${Math.round(o.w)} × ${Math.round(o.h)}</b></td><td>${Math.round(o.aw)} × ${Math.round(o.ah)}</td><td>${o.across} adet</td><td><b>${o.LH} mm</b>${o.sheets > 1 && o.LHlast !== o.LH ? ' (son levha ' + o.LHlast + ')' : ''}</td><td class="n">${o.sheets}</td><td class="n"><b>%${r1(o.fire * 100)}</b></td><td><button class="btn sm" data-mod="${i}">Uygula</button></td></tr>`).join('')}</tbody></table></div>` || '<p>Uygun modül bulunamadı.</p>'; AP._mod = op; }
     AP._kres = res; persist(); return res;
   }
+  $('kMod').addEventListener('click', (e) => { const b = e.target.closest('[data-mod]'); if (!b) return; const o = AP._mod[+b.dataset.mod], k = K(); k.pw = Math.round(o.w * 10) / 10; k.ph = Math.round(o.h * 10) / 10; k.bolme = 'esit'; k.LH = o.LH; loadKmpForm(); AP.toast(`Modül ${Math.round(o.w)}×${Math.round(o.h)}, levha boyu ${o.LH} mm uygulandı`); $('kSub').querySelector('[data-p=lev]').click(); });
   $('kTip').addEventListener('click', (e) => { const r = e.target.closest('tr[data-t]'); if (r) { kSel = +r.dataset.t; renderKmp(); } });
   $('kxDxf').onclick = () => AP.save(fname('dxf', 'kompozit_'), AP.dxfKompozit(AP.calcKompozit(K()), K()).toString(), 'application/dxf');
   $('kxCsv').onclick = () => { const res = AP.calcKompozit(K()); AP.save(fname('csv', 'kaset_'), AP.csv([['No', 'Görünür en', 'Görünür boy', 'Açınım en', 'Açınım boy', 'Durum'], ...res.panels.map((p) => [p.no, Math.round(p.w), Math.round(p.h), Math.round(p.aw), Math.round(p.ah), p.durum])]), 'text/csv'); };
@@ -293,7 +310,7 @@
     const by = {}; all.forEach((s) => (by[s.marka] = by[s.marka] || []).push(s));
     const TIPAD = { menteseli: 'menteşeli', kapi: 'kapı', surme: 'sürme', giydirme: 'giydirme cephe' };
     $('lList').innerHTML = Object.entries(by).map(([m, l]) => `<h4>${esc(m)} (${l.length})</h4>${l.map((s) => `<button data-id="${esc(s.id)}" aria-current="${s.id === lSel}">${esc(s.seri)} <span class="badge ${s.duzenlendi ? 'ozel' : esc(s.guven)}">${s.duzenlendi ? 'düzenlendi' : esc(s.guven)}</span><br><small style="color:var(--mute)">${TIPAD[s.tip] || s.tip}${s.yalitimli ? ' · yalıtımlı' : ''}</small></button>`).join('')}`).join('');
-    renderLibEdit();
+    renderLibEdit(); renderKal();
   }
   function renderLibEdit() {
     const s = seriById(lSel); if (!s) { $('lEdit').innerHTML = '<p style="color:var(--mute)">Soldan bir seri seç ya da yeni seri ekle (ör. kullandığın başka bir marka).</p>'; return; }
@@ -309,6 +326,46 @@
       <div class="pf">${ROLES[tip].map((r) => `<label>${r} kodu<input data-rk="${r}" value="${esc(s.profiller?.[r]?.kod || '')}" placeholder="${esc((s.kisa || 'SERI') + '-' + r.toUpperCase())}"></label><label>${r} kg/m<input data-rg="${r}" value="${s.profiller?.[r]?.kgm ?? ''}" placeholder="${(tip === 'giydirme' ? { dikme: 2.6, kayit: 2.0, baski: 0.5, kapak: 0.4 } : base.kgm)?.[r] ?? ''}"></label>`).join('')}</div>
       <div class="presets mt"><button class="btn pri" id="leSave">Kaydet</button>${S.ozel[s.id] && AP.SERILER.some((x) => x.id === s.id) ? '<button class="btn" id="leReset">Araştırma verisine dön</button>' : ''}${!AP.SERILER.some((x) => x.id === s.id) ? '<button class="btn" id="leDel">Seriyi sil</button>' : ''}<button class="btn" id="leUse">Bu seriyle doğrama yap</button></div>`;
   }
+  // ---- Kalibrasyon: ustanın doğru kestiği bir işten seri değerlerini geri hesapla ----
+  function renderKal() {
+    const s = seriById(lSel); if (!s) { $('lKal').innerHTML = ''; return; }
+    const tip = s.tip, base = tip === 'giydirme' ? GC_DEF : AP.DOG_DEF[tip === 'kapi' ? 'kapi' : tip === 'surme' ? 'surme' : 'menteseli'];
+    const v = (k) => (s.p?.[k] ?? base[k]);
+    const inp = (id, lab) => `<label>${lab}<input id="kl_${id}" type="number" step="0.1"></label>`;
+    let h = `<h3>Atölyeden kalibre et <span class="badge ozel">en doğru yol</span></h3><p style="font-size:13px;color:var(--mute);margin:0 0 8px">Bu seriyle <b>daha önce doğru kestiğin</b> bir işin ölçülerini gir. Program bindirme, cam payı, kertme ve kayıt değerlerini bunlardan hesaplayıp seriye kaydeder; böylece kesimler senin atölyendekiyle birebir çıkar. Kullanılan kasa yüzü: <b>${v('kasaG') ?? '-'}</b> mm${s.p?.kasaG != null ? '' : ' (varsayılan — önce katalogdan gir)'}${tip !== 'giydirme' ? `, kanat yüzü: <b>${v('kanatG')}</b> mm` : ''}.</p>`;
+    if (tip === 'menteseli' || tip === 'kapi') h += `<div class="gcol"><b>1) Tek kanat açılır pencere</b><div class="pf mt">${inp('W', 'Kasa dış en')}${inp('H', 'Kasa dış boy')}${inp('kw', 'Kestiğin kanat eni')}${inp('kh', 'Kestiğin kanat boyu')}${inp('cw', 'Kanat camı eni')}${inp('ch', 'Kanat camı boyu')}${inp('cl', 'Kanattaki dikey çıta boyu (ops.)')}</div></div>
+      <div class="gcol"><b>2) Sabit bölme (ops.)</b><div class="pf mt">${inp('sW', 'Kasa dış en')}${inp('scw', 'Sabit cam eni')}</div></div>
+      <div class="gcol"><b>3) Ara kayıtlı pencere (ops.)</b><div class="pf mt">${inp('kH', 'Kasa dış boy')}${inp('kL', 'Kestiğin dikey kayıt boyu')}${inp('cW', 'Kanatlı sütunun eni (kasa dışından kayıt eksenine)')}${inp('ckw', 'O sütundaki kanat eni')}</div></div>`;
+    else if (tip === 'surme') h += `<div class="gcol"><b>Sürme pencere</b><div class="pf mt">${inp('W', 'Kasa dış en')}${inp('H', 'Kasa dış boy')}${inp('n', 'Kanat sayısı')}${inp('ob', 'Orta bindirme (katalog)')}${inp('kw', 'Kestiğin kanat eni')}${inp('kh', 'Kestiğin kanat boyu')}${inp('cw', 'Kanat camı eni')}</div></div>`;
+    else h += `<div class="gcol"><b>Giydirme cephe</b><div class="pf mt">${inp('aks', 'Dikme aks aralığı')}${inp('cw', 'O açıklığa kestiğin cam eni')}</div></div>`;
+    h += `<div class="presets mt"><button class="btn pri" id="klHesap">Hesapla ve seriye kaydet</button></div><div id="klSonuc" class="mt"></div>`;
+    $('lKal').innerHTML = h;
+  }
+  $('lKal').addEventListener('click', (e) => {
+    if (e.target.id !== 'klHesap') return; const s = seriById(lSel); if (!s) return;
+    const g = (id) => { const el = $('kl_' + id); return el && el.value !== '' ? +el.value : null; };
+    const tip = s.tip, base = tip === 'giydirme' ? GC_DEF : AP.DOG_DEF[tip === 'kapi' ? 'kapi' : tip === 'surme' ? 'surme' : 'menteseli'];
+    const c = JSON.parse(JSON.stringify(s)); c.p = c.p || {}; const v = (k) => +(c.p[k] ?? base[k]); const out = [], wr = [];
+    if (tip === 'menteseli' || tip === 'kapi') {
+      const W = g('W'), H = g('H'), kw = g('kw'), kh = g('kh'), cw = g('cw'), ch = g('ch'), kG = v('kasaG'), nG = v('kanatG');
+      if (W && kw) { const b1 = (kw - (W - 2 * kG)) / 2, b2 = H && kh ? (kh - (H - 2 * kG)) / 2 : b1; const b = r1((b1 + b2) / 2); c.p.bindirme = b; out.push('Bindirme (her kenar) = ' + b + ' mm'); if (Math.abs(b1 - b2) > 0.6) wr.push(`Enden ${r1(b1)}, boydan ${r1(b2)} mm çıktı — ölçüleri kontrol et.`); }
+      if (kw && cw) { const kc = r1(cw - (kw - 2 * nG)); c.p.kanatCam = kc; delete c.p.camYuvasi; out.push('Kanat camı farkı = ' + kc + ' mm (cam = kanat iç + ' + kc + ')'); if (kh && ch && Math.abs((ch - (kh - 2 * nG)) - kc) > 0.6) wr.push('Cam boyundan çıkan fark enden farklı: ' + r1(ch - (kh - 2 * nG)) + ' mm.'); }
+      if (kh && g('cl')) { const ih = kh - 2 * nG, L = g('cl'); if (Math.abs(L - ih) < 0.6) { c.p.citaAci = '45'; out.push('Çıta 45° gönye (çıta boyu = kanat iç ölçüsü)'); } else { c.p.citaAci = '90'; c.p.citaG = r1((ih - L) / 2); out.push('Çıta 90°, çıta yüksekliği = ' + c.p.citaG + ' mm'); } }
+      if (W && kw) { if (c.p.kasaG == null) c.p.kasaG = kG; if (c.p.kanatG == null) c.p.kanatG = nG; }
+      const sW = g('sW'), scw = g('scw'); if (sW && scw) { const sc = r1(scw - (sW - 2 * kG)); c.p.sabitCam = sc; delete c.p.kasaCamYuvasi; out.push('Sabit cam farkı = ' + sc + ' mm'); }
+      const kH = g('kH'), kL = g('kL'); if (kH && kL) { const k2 = r1((kL - (kH - 2 * kG)) / 2); if (k2 > 0.4) { c.p.kayitBaglanti = 'kertme'; c.p.kertmePayi = k2; out.push('Ara kayıt kertmeli, kertme payı her uç ' + k2 + ' mm'); } else { c.p.kayitBaglanti = 'klips'; c.p.kertmePayi = 0; out.push('Ara kayıt düz kesim (klipsli / bağlantı parçalı)'); } }
+      const cW = g('cW'), ckw = g('ckw'); if (cW && ckw) { const b = +c.p.bindirme || v('bindirme'); const kg2 = r1(2 * (cW - kG + 2 * b - ckw)); if (kg2 > 10 && kg2 < 200) { c.p.kayitG = kg2; out.push('Kayıt görünür genişlik = ' + kg2 + ' mm'); } else wr.push('Kayıt genişliği mantıksız çıktı (' + kg2 + ' mm), ölçüleri kontrol et.'); }
+    } else if (tip === 'surme') {
+      const W = g('W'), H = g('H'), n = g('n') || 2, ob = g('ob') ?? v('ortaBindirme'), kw = g('kw'), kh = g('kh'), cw = g('cw'), kG = v('kasaG'), nG = v('kanatG');
+      if (W && kw) { if (c.p.kasaG == null) c.p.kasaG = kG; if (c.p.kanatG == null) c.p.kanatG = nG; } if (W && kw) { const yp = r1((n * kw - (W - 2 * kG) - (n - 1) * ob) / 2); c.p.yanPay = yp; c.p.ortaBindirme = ob; out.push('Yan pay = ' + yp + ' mm, orta bindirme = ' + ob + ' mm'); }
+      if (H && kh) { const yk = r1(kh - (H - 2 * kG)); c.p.yukPay = yk; out.push('Kanat boy farkı = ' + yk + ' mm'); }
+      if (kw && cw) { const kc = r1(cw - (kw - 2 * nG)); c.p.kanatCam = kc; out.push('Kanat camı farkı = ' + kc + ' mm'); }
+    } else { const aks = g('aks'), cw = g('cw'), dG = v('dikmeG'); if (aks && cw) { if (c.p.dikmeG == null) c.p.dikmeG = dG; const cb = r1((cw - (aks - dG)) / 2); c.p.camBind = cb; c.p.camTol = 0; out.push('Cam bindirmesi (her kenar) = ' + cb + ' mm, tolerans 0 (senin ölçünden)'); } }
+    if (!out.length) { $('klSonuc').innerHTML = '<div class="notes">En az bir grup ölçüyü eksiksiz gir.</div>'; return; }
+    c.duzenlendi = true; c.kalibre = new Date().toLocaleDateString('tr-TR'); S.ozel[c.id] = c; persist(); saveLibDb(c);
+    $('klSonuc').innerHTML = `<div class="info" style="border-color:#2f8f4e"><b style="color:#2f8f4e">✔ Seriye kaydedildi</b><ul>${out.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${wr.length ? `<b class="warn">Kontrol:</b><ul>${wr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
+    renderLibEdit(); loadAllForms();
+  });
   $('lAra').addEventListener('input', renderLib);
   $('lList').addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (b) { lSel = b.dataset.id; renderLib(); } });
   $('lEdit').addEventListener('click', (e) => {

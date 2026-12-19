@@ -4,8 +4,8 @@
 
   // Seriler için genel varsayılanlar (katalog değeri yoksa kullanılır, uyarı verilir)
   const DEF = {
-    menteseli: { kasaD: 60, kanatD: 70, kasaG: 50, kanatG: 30, kayitG: 76, bindirme: 8, kanatCam: 16, sabitCam: 20, citaG: 18, boy: 6000, kayitPay: 0, kertmePayi: 0, esikH: 25, kapiAltBosluk: 6, kgm: { kasa: 1.2, kanat: 1.3, kayit: 1.5, cita: 0.25, kapiKanat: 1.9, esik: 0.8 } },
-    kapi: { kasaD: 60, kanatD: 70, kasaG: 50, kanatG: 90, kayitG: 76, bindirme: 8, kanatCam: 16, sabitCam: 20, citaG: 18, boy: 6000, kayitPay: 0, kertmePayi: 0, esikH: 25, kapiAltBosluk: 6, kgm: { kasa: 1.5, kanat: 1.9, kayit: 1.6, cita: 0.25, kapiKanat: 1.9, esik: 0.8 } },
+    menteseli: { kasaD: 60, kanatD: 70, kasaG: 50, kanatG: 30, kayitG: 76, bindirme: 8, kanatCam: 16, sabitCam: 20, citaG: 18, boy: 6000, kayitPay: 0, kertmePayi: 0, esikH: 25, kapiAltBosluk: 6, kapiKanatG: 90, birlesimAdaptorG: 20, kgm: { kasa: 1.2, kanat: 1.3, kayit: 1.5, cita: 0.25, kapiKanat: 1.9, esik: 0.8, adaptor: 0.9, birlesim: 0.7, denizlik: 1.0 } },
+    kapi: { kasaD: 60, kanatD: 70, kasaG: 50, kanatG: 90, kayitG: 76, bindirme: 8, kanatCam: 16, sabitCam: 20, citaG: 18, boy: 6000, kayitPay: 0, kertmePayi: 0, esikH: 25, kapiAltBosluk: 6, kapiKanatG: 90, birlesimAdaptorG: 20, kgm: { kasa: 1.5, kanat: 1.9, kayit: 1.6, cita: 0.25, kapiKanat: 1.9, esik: 0.8, adaptor: 0.9, birlesim: 0.7, denizlik: 1.0 } },
     surme: { kasaD: 80, kanatD: 35, kasaG: 45, kanatG: 60, bindirme: 0, kanatCam: 16, citaG: 0, boy: 6000, yanPay: 15, ortaBindirme: 40, yukPay: -20, kgm: { kasa: 1.6, kanat: 1.1, kenet: 1.0 } }
   };
   AP.DOG_DEF = DEF;
@@ -46,8 +46,8 @@
     solMent: { ad: 'Açılır · menteşe solda', acilir: true },
     sagMent: { ad: 'Açılır · menteşe sağda', acilir: true },
     vasistas: { ad: 'Vasistas', acilir: true },
-    ciftSol: { ad: 'Çift açılım · menteşe solda', acilir: true },
-    ciftSag: { ad: 'Çift açılım · menteşe sağda', acilir: true },
+    ciftSol: { ad: 'Çift açılım (vasistas + yana) · menteşe solda', acilir: true },
+    ciftSag: { ad: 'Çift açılım (vasistas + yana) · menteşe sağda', acilir: true },
     kapiSol: { ad: 'Kapı · menteşe solda', acilir: true, kapi: true },
     kapiSag: { ad: 'Kapı · menteşe sağda', acilir: true, kapi: true }
   };
@@ -74,11 +74,17 @@
   AP.calcGrid = function (poz, seri) {
     const used = new Set(), W = +poz.W, H = +poz.H, warn = [];
     const kasaG = P(seri, 'kasaG', used), kanatG = P(seri, 'kanatG', used), kayitG = P(seri, 'kayitG', used), bind = P(seri, 'bindirme', used);
-    const kanatCam = P(seri, 'kanatCam', used), sabitCam = P(seri, 'sabitCam', used), citaG = P(seri, 'citaG', used), kayitPay = P(seri, 'kayitPay', used);
+    const sp = seri.p || {}, has = (k) => sp[k] !== undefined && sp[k] !== null && sp[k] !== '';
+    const camBosluk = has('camBosluk') ? +sp.camBosluk : null;
+    // cam payı: yuva/boşluk girildiyse ondan hesapla (cam = iç ölçü + 2×yuva − 2×boşluk), yoksa doğrudan fark
+    const kanatCam = has('camYuvasi') && camBosluk !== null ? 2 * +sp.camYuvasi - 2 * camBosluk : P(seri, 'kanatCam', used);
+    const sabitCam = has('kasaCamYuvasi') && camBosluk !== null ? 2 * +sp.kasaCamYuvasi - 2 * camBosluk : P(seri, 'sabitCam', used);
+    const citaG = P(seri, 'citaG', used), kayitPay = P(seri, 'kayitPay', used);
     const kasaD = P(seri, 'kasaD', used), kanatD = P(seri, 'kanatD', used);
     const kertme = (seri.p?.kayitBaglanti || 'kertme') !== 'klips';
     const kertmePayi = kertme ? P(seri, 'kertmePayi', used) : 0, kertmeEk = 2 * kertmePayi;
     const kayitAci = kertme ? `90° + kertme (her uç +${kertmePayi} mm)` : '90°/90° (klipsli)';
+    const fitilKasaSira = +(sp.kasaFitilSira ?? 1), fitilKanatSira = +(sp.kanatFitilSira ?? 1), ortaConta = +(sp.ortaConta ?? 0) > 0, fitilF = 1 + (+(sp.fitilFire ?? 5)) / 100;
     const cita45 = String(seri.p?.citaAci || '90').startsWith('45'), camKgM2 = (+poz.camKalinlikToplam || 8) * 2.5;
     const pr = { kasa: prof(seri, 'kasa'), kanat: prof(seri, 'kanat'), kayit: prof(seri, 'kayit'), cita: prof(seri, 'cita'), kapiKanat: prof(seri, 'kapiKanat'), esik: prof(seri, 'esik') };
     const colW = distribute(W, poz.cols, 'w');
@@ -125,7 +131,7 @@
           if (cita45) { cut('cita', netW, '45°/45°', 'çıta yatay', 2); cut('cita', netH, '45°/45°', 'çıta dikey', 2); } else { cut('cita', netW, '90°/90°', 'çıta yatay', 2); cut('cita', netH - 2 * citaG, '90°/90°', 'çıta dikey', 2); }
           AP.evalAks('sabit', { kw: netW, kh: netH, kg: 0 }, add, warn); cell.cam = { w: cw, h: ch };
         } else {
-          const role = t.kapi ? 'kapiKanat' : 'kanat', kG = t.kapi ? Math.max(kanatG, P(seri, 'kapiKanatG', new Set()) || kanatG) : kanatG;
+          const role = t.kapi ? 'kapiKanat' : 'kanat', kG = t.kapi ? P(seri, 'kapiKanatG', used) : kanatG;
           const kapiAlt = t.kapi && isLast; const kw = netW + 2 * bind, kh = netH + (kapiAlt ? bind - P(seri, 'kapiAltBosluk', used) : 2 * bind);
           cut(role, kw, '45°/45°', (t.kapi ? 'kapı kanadı' : 'kanat') + ' yatay S' + (ci + 1) + '.' + (rj + 1), 2);
           cut(role, kh, '45°/45°', (t.kapi ? 'kapı kanadı' : 'kanat') + ' dikey S' + (ci + 1) + '.' + (rj + 1), 2);
@@ -138,8 +144,10 @@
           if (seri.p?.maxKanatAgirlik && kanatKg > +seri.p.maxKanatAgirlik) warn.push(`S${ci + 1}.${rj + 1}: kanat ağırlığı ~${Math.round(kanatKg)} kg, seri sınırı ${seri.p.maxKanatAgirlik} kg.`);
           const grup = t.kapi ? 'kapi' : row.tip === 'vasistas' ? 'vasistas' : row.tip.startsWith('cift') ? 'cift' : 'acilir';
           AP.evalAks(grup, { kw, kh, kg: kanatKg }, add, warn);
-          add('Kanat contası (m)', r1(((kw + kh) * 2) / 1000));
-          cell.kanat = { w: kw, h: kh, g: kG }; cell.cam = { w: cw, h: ch };
+          add('Kanat fitili (m)', r1(((kw + kh) * 2 * fitilKanatSira) / 1000 * fitilF));
+          add('Kasa fitili (m)', r1(((netW + netH) * 2 * fitilKasaSira) / 1000 * fitilF));
+          if (ortaConta) add('Orta conta (m)', r1(((kw + kh) * 2) / 1000 * fitilF));
+          cell.kanat = { w: kw, h: kh, g: kG, iw, ih, kg: kanatKg, prof: pr[role].kod }; cell.cam = { w: cw, h: ch };
           if (kw > 1400 && !t.kapi) warn.push(`S${ci + 1}.${rj + 1}: kanat eni ${Math.round(kw)} mm, menteşeli kanat için geniş — seri sınırını kontrol et.`);
           if (seri.p?.maxKanatW && kw > +seri.p.maxKanatW) warn.push(`S${ci + 1}.${rj + 1}: kanat eni seri sınırını (${seri.p.maxKanatW}) aşıyor.`);
           if (seri.p?.maxKanatH && kh > +seri.p.maxKanatH) warn.push(`S${ci + 1}.${rj + 1}: kanat boyu seri sınırını (${seri.p.maxKanatH}) aşıyor.`);
@@ -148,12 +156,20 @@
         cells.push(cell);
       });
     });
+    // ---- Adaptörler ----
+    const adaptor = [];
+    const duvar = +poz.duvarKal || 0;
+    if (duvar > kasaD) { const dd = duvar - kasaD; adaptor.push({ tip: 'Kasa genişletme', olcu: `derinlik ${Math.round(dd)} mm`, len: W, aci: '45°/45°', adet: 2 }, { tip: 'Kasa genişletme', olcu: `derinlik ${Math.round(dd)} mm`, len: H, aci: '45°/45°', adet: 2 }); cuts.push({ profil: prof(seri, 'adaptor').kod, ad: 'Kasa genişletme adaptörü', konum: (poz.poz || '') + ' çevre (derinlik ' + Math.round(dd) + ')', len: W, aci: '45°/45°', adet: 2 * (+poz.adet || 1), kgm: prof(seri, 'adaptor').kgm }, { profil: prof(seri, 'adaptor').kod, ad: 'Kasa genişletme adaptörü', konum: (poz.poz || '') + ' çevre (derinlik ' + Math.round(dd) + ')', len: H, aci: '45°/45°', adet: 2 * (+poz.adet || 1), kgm: prof(seri, 'adaptor').kgm }); }
+    const bir = (+poz.birSol || 0) + (+poz.birSag || 0);
+    if (bir) { const bg = P(seri, 'birlesimAdaptorG', new Set()); adaptor.push({ tip: 'Birleşim adaptörü', olcu: `görünür ${bg} mm (kombine en +${bg} mm)`, len: H, aci: '90°/90°', adet: bir }); cuts.push({ profil: prof(seri, 'birlesim').kod, ad: 'Birleşim adaptörü', konum: (poz.poz || '') + ' yan birleşim', len: H, aci: '90°/90°', adet: bir * (+poz.adet || 1), kgm: prof(seri, 'birlesim').kgm }); }
+    if (+poz.denizlikDonus > 0 || poz.denizlik) { const L = W + 2 * (+poz.denizlikDonus || 0); adaptor.push({ tip: 'Denizlik / pervaz adaptörü', olcu: 'yan dönüş ' + (+poz.denizlikDonus || 0) + ' mm', len: L, aci: '90°/90°', adet: 1 }); cuts.push({ profil: prof(seri, 'denizlik').kod, ad: 'Denizlik / pervaz', konum: (poz.poz || '') + ' alt', len: L, aci: '90°/90°', adet: +poz.adet || 1, kgm: prof(seri, 'denizlik').kgm }); add('Denizlik başlığı (yan kapak)', 2); }
     const camPer = cells.reduce((s, c) => s + (c.kanat ? 2 * (c.kanat.w + c.kanat.h - 4 * c.kanat.g) : 2 * (c.w + c.h)), 0);
-    add('Cam contası (m)', r1((camPer * 2) / 1000));
+    add('İç cam fitili (m)', r1(camPer / 1000 * fitilF)); add('Dış cam fitili (m)', r1(camPer / 1000 * fitilF));
     if (hasDoor && !doorAtBottomEdge) warn.push('Kapı bölmesi altta değil — kapı yerleşimini kontrol et.');
-    const ZORUNLU = ['kasaG', 'kanatG', 'kayitG', 'bindirme', 'kanatCam', 'sabitCam', ...(kertme ? ['kertmePayi'] : [])];
+    const ZORUNLU = ['kasaG', 'kanatG', 'kayitG', 'bindirme', 'kanatCam', 'sabitCam', 'citaG', ...(kertme ? ['kertmePayi'] : []), ...(hasDoor ? ['kapiKanatG', 'kapiAltBosluk', ...(poz.esik !== false ? ['esikH'] : [])] : []), ...(bir ? ['birlesimAdaptorG'] : [])];
+    if (bir && !has('birlesimAdaptorG')) used.add('birlesimAdaptorG');
     const eksik = ZORUNLU.filter((k) => used.has(k));
-    return { W, H, kasaG, kayitG, kasaD, kanatD, xb, cells, cuts, glass, acc, warn, used: [...used], eksik, mode: 'grid' };
+    return { W, H, kasaG, kayitG, kasaD, kanatD, xb, cells, cuts, glass, acc, warn, used: [...used], eksik, adaptor, cita45, citaG, mode: 'grid' };
   };
 
   // ---------- Sürme hesabı ----------
@@ -178,13 +194,15 @@
     const kAci = seri.p?.kanatAci || '45°/45°';
     cut('kanat', kw, kAci, 'kanat yatay', 2 * n);
     if (n > 1) { cut('kanat', kh, kAci, 'kanat dikey (yan)', 2); cut('kenet', kh, kAci, 'kenet (orta dikey)', 2 * (n - 1)); } else cut('kanat', kh, kAci, 'kanat dikey', 2);
-    const cw = kw - 2 * kanatG + kanatCam, ch = kh - 2 * kanatG + kanatCam;
-    glass.push({ konum: (poz.poz || '') + ' sürme kanat', w: cw, h: ch, adet: n * (+poz.adet || 1) });
-    for (let i = 0; i < n; i++) AP.evalAks('surme', { kw, kh, kg: 0, n }, add, warn); add('Fırça conta (m)', r1(((kw + kh) * 2 * n) / 1000)); add('Cam contası (m)', r1((2 * (kw + kh - 4 * kanatG) * 2 * n) / 1000)); add('Ray/kasa drenaj kapağı', 2);
+    const kYG = +(seri.p?.kanatYatayG ?? kanatG), kenG = +(seri.p?.kenetG ?? kanatG);
+    const cwKenar = kw - kanatG - (n > 1 ? kenG : kanatG) + kanatCam, cwOrta = kw - 2 * kenG + kanatCam, cw = n > 2 ? cwOrta : cwKenar, ch = kh - 2 * kYG + kanatCam;
+    if (n > 2) { glass.push({ konum: (poz.poz || '') + ' sürme kenar kanat', w: cwKenar, h: ch, adet: 2 * (+poz.adet || 1) }); glass.push({ konum: (poz.poz || '') + ' sürme orta kanat', w: cwOrta, h: ch, adet: (n - 2) * (+poz.adet || 1) }); }
+    else glass.push({ konum: (poz.poz || '') + ' sürme kanat', w: cwKenar, h: ch, adet: n * (+poz.adet || 1) });
+    for (let i = 0; i < n; i++) AP.evalAks('surme', { kw, kh, kg: 0, n }, add, warn); add('Fırça fitil (m)', r1(((2 * kw * n) + (2 * kh) + (2 * kh * (n - 1))) / 1000)); add('Cam contası (m)', r1((2 * (kw + kh - 4 * kanatG) * 2 * n) / 1000)); add('Ray/kasa drenaj kapağı', 2);
     if (kw > 2500) warn.push('Kanat eni ' + Math.round(kw) + ' mm — sürme kanat için çok geniş, kanat sayısını artır.');
     if (seri.p?.maxKanatAgirlik) { const kg = (cw * ch / 1e6) * (+poz.camKalinlikToplam || 8) * 2.5; if (kg > +seri.p.maxKanatAgirlik) warn.push(`Cam ağırlığı ~${Math.round(kg)} kg, seri sınırı ${seri.p.maxKanatAgirlik} kg.`); }
     const eksik = ['kasaG', 'kanatG', 'yanPay', 'ortaBindirme', 'yukPay', 'kanatCam'].filter((k) => used.has(k));
-    return { W, H, kasaG, kanatG, kasaD, kanatD, kanatlar, n, cuts, glass, acc, warn, used: [...used], eksik, mode: 'surme' };
+    return { W, H, kasaG, kanatG, kasaD, kanatD, kanatlar, n, cuts, glass, acc, warn, used: [...used], eksik, adaptor: [], mode: 'surme' };
   };
 
   AP.calcPoz = (poz, seri) => (poz.mod === 'surme' ? AP.calcSurme(poz, seri) : AP.calcGrid(poz, seri));

@@ -437,15 +437,14 @@ AP.SERILER=[
 {
 "id": "asa-r50",
 "marka": "Asaş",
-"seri": "R50",
+"seri": "R50 (Rescara) giydirme cephe",
 "kisa": "R50",
 "tip": "giydirme",
 "yalitimli": null,
 "guven": "katalog",
 "kaynak": "https://admincontent.bimobject.com/v1/public/brand/cdc37c62-b3bb-43a9-87b1-e910097bcd87/pdf/0870e325-6ab2-4f74-a193-b0974b646d38/document",
-"notlar": "dikme derinliği aralığı alt değer; giydirme",
+"notlar": "ASAŞ katalog: dikme görünür 50 mm, dikme derinliği 80–290 mm, kayıt derinliği 30–146 mm, et 1,6–3 mm, cam en fazla 42 mm (kapaklı) / 37 mm (silikon-kasetli), yalıtım çubuğu 14,8 mm. Gizli kanat dışa açılır; R50TT içe açılır tilt-turn. Profil kodları, cam bindirmesi ve adaptör ölçüsü katalogda yok → Kalibrasyon kartından gir.",
 "p": {
-"kasaD": 80,
 "dikmeG": 50,
 "etKalinligi": 1.6,
 "camMax": 42
@@ -613,21 +612,43 @@ AP.SERILER=[
 {
 "id": "asa-rwt55",
 "marka": "Asaş",
-"seri": "RWT55",
+"seri": "RWT55 (Rescara) yalıtımlı pencere-kapı",
 "kisa": "RWT55",
 "tip": "menteseli",
 "yalitimli": true,
-"guven": "kismi",
-"kaynak": "https://images.nuernbergmesse.de/files/8c986398-30e4-26e0-4dec-d4831fb29705.pdf",
-"notlar": "Dağıtıcı kataloğundan (Özkanoğlu): kasa 55, kanat 65",
+"guven": "katalog",
+"kaynak": "https://www.rescara.com.tr/Sites/1/upload/files/06_RWT55_KATALOG-418.pdf",
+"notlar": "ASAŞ RWT55 teknik kataloğu (rescara.com.tr): kasa 55 / kanat 65 mm, et 1,6–1,8–2 mm, bariyer 14,8 mm, cam en fazla 36 mm, Uf 3,24–3,54 W/m²K. Ara kayıt kertmesiz: orta kayıt bağlantı parçası 25 J 04 / 25 J 40 ile bağlanır (bağlantı parçası kesim boyu kayıt tipine göre 10,5 / 25,5 / 45,5 / 80,5 mm). Köşe takozları: kasa AT55F02 → 25 L 16 (17,7 / 13,9 mm), kanat AT55V05 → 25 L 32 + 25 L 29. Fitiller: iç cam 01.17.0x, dış cam 01.11.15, bini 01.18.0x, adaptör 01.19.09/10. Aksesuar Giesse (menteşe, çift açılım, ispanyolet). Kesim düşümleri (bindirme, cam payı) katalogda yazılı değil → Kalibrasyon kartından kendi doğru kestiğin işle gir.",
 "p": {
 "kasaD": 55,
 "kanatD": 65,
 "etKalinligi": 1.6,
 "camMax": 36,
-"uf": 2.19
+"uf": 3.54,
+"camMin": 5,
+"kayitBaglanti": "klips",
+"maxKanatAgirlik": 150
 },
-"profiller": {}
+"profiller": {
+"kasa": {
+"kod": "AT55F02"
+},
+"kanat": {
+"kod": "AT55V05"
+},
+"kayit": {
+"kod": "AT55M01"
+},
+"cita": {
+"kod": "25 G 14"
+},
+"kapiKanat": {
+"kod": "AT55V04"
+},
+"adaptor": {
+"kod": "AT55A.."
+}
+}
 },
 {
 "id": "asa-rwt56",
