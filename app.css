@@ -127,3 +127,6 @@ svg .vk line{stroke:var(--red);stroke-width:1.2;stroke-dasharray:6 4}
 #fy{position:fixed;left:-10000px;top:0;width:1100px;background:#fff;color:#111;padding:30px;font:13px Inter}
 #fy h2{font-size:22px;margin:0 0 6px}#fy table{font-size:12px}#fy th{background:#fff;color:#555}#fy svg{max-height:none;background:#fff;border:0}
 @media(max-width:700px){.top{gap:6px;padding:8px 10px}.logo{font-size:19px;margin-right:2px}.top .sp{display:none}.top input{flex:1;width:auto;min-width:0}.top .btn{padding:0 9px}.tabs{order:9;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.tabs button{flex:none;min-height:36px;padding:0 10px;font-size:14px}.view{padding:10px 10px 40px}}
+
+.logo img{height:28px;width:auto;background:#fff;border-radius:5px;padding:2px;vertical-align:-7px;margin-right:4px}.logo span{font-weight:600;color:#aab3bb;font-size:.8em;margin-left:4px}
+@media(max-width:500px){.top input{display:none}.logo span{display:none}}

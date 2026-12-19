@@ -25,11 +25,12 @@
     kmp: { W: 12000, H: 3500, pw: 1250, ph: 2500, derz: 15, bukum: 30, bukumUA: 30, aski: 0, bolme: 'modul', marka: 'Alucobond', LW: 1500, LH: 5000, kal: 4, kgm2: 7.6, kesimPayi: 6, levhaKenar: 10, yonSabit: true, dikmeAralik: 600, konsolAralik: 1000, dikmeBoy: 6000, bosluklar: [{ x: 2000, y: 900, w: 1600, h: 1500 }] },
     gc: { marka: 'Zahit', seri: 'zahit-f50-kapakl-cephe', sistem: 'kapakli', cam: '6+16+6 Low-E temperli', W: 9000, H: 7200, aks: 1500, kayit: 1800, aksListe: '', kayitListe: '', katH: 3600, acilir: '' },
     fiyat: { cam: {}, aks: {} },
-    set: { kerf: 4, uc: 10, firma: '', alkg: 0, isc: 0, levm2: 0, kmont: 0 }
+    set: { kerf: 4, uc: 10, firma: 'Buray Mühendislik', alkg: 0, isc: 0, levm2: 0, kmont: 0 }
   });
   let S = Object.assign(DEF(), AP.ls.get('state', {}));
   S.kmp = Object.assign(DEF().kmp, S.kmp); S.gc = Object.assign(DEF().gc, S.gc); S.set = Object.assign(DEF().set, S.set); S.fiyat = Object.assign(DEF().fiyat, S.fiyat);
   if (!S.pozlar?.length) S.pozlar = [newPoz(1)];
+  if (!S.set.firma) S.set.firma = 'Buray Mühendislik';
   AP.S = () => S;
   const persist = () => { AP.ls.set('state', S); window.claude?.hot?.snapshot?.(() => S); };
 
