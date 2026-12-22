@@ -105,7 +105,7 @@ window.AP = window.AP || {};
       const a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
     } catch (e) { }
     if (typeof data === 'string') { try { await navigator.clipboard.writeText(data); AP.toast('İçerik ayrıca panoya kopyalandı'); return; } catch (e) { } }
-    AP.toast(filename + ' indirildi');
+    AP.toast('İndirme denendi; görünmüyorsa Claude masaüstü uygulamasında aç');
   };
 
   AP.toast = function (msg) {

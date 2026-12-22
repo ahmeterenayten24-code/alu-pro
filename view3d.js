@@ -51,9 +51,10 @@
   }
 
   AP.v3Dograma = function (id, res, poz) {
-    const v = get(id); if (!v) return false; reset(v); const M = mats(v.T);
+    const v = get(id); if (!v) return false; reset(v); let M = mats(v.T);
     const alu = poz.renkHex ? new v.T.MeshStandardMaterial({ color: colorOf(poz.renkHex, v.T) || 0x8f989f, metalness: 0.5, roughness: 0.4 }) : M.alu;
     const W = res.W, H = res.H, Y = (y, h) => H - y - h; // çizim y'si yukarıdan
+    if (poz.camHex) M = Object.assign({}, M, { glass: new v.T.MeshStandardMaterial({ color: colorOf(poz.camHex, v.T) || 0x9fd3f0, transparent: true, opacity: 0.45, metalness: 0.3, roughness: 0.05, side: v.T.DoubleSide, depthWrite: false }) });
     const kD = res.kasaD || 60, nD = res.kanatD || 70;
     frame(v, 0, 0, W, H, res.kasaG, 0, kD, alu);
     if (res.mode === 'surme') {
@@ -86,8 +87,10 @@
     fit(v, res.W, res.H, 300); return true;
   };
 
-  AP.v3Cephe = function (id, res) {
-    const v = get(id); if (!v) return false; reset(v); const M = mats(v.T);
+  AP.v3Cephe = function (id, res, g) {
+    const v = get(id); if (!v) return false; reset(v); let M = mats(v.T);
+    const rh = g && AP.renkHex ? AP.renkHex(g.renk) : null, ch = g && AP.camHex ? AP.camHex(g.cam) : null;
+    if (rh || ch) M = Object.assign({}, M, rh ? { alu: new v.T.MeshStandardMaterial({ color: colorOf(rh, v.T) || 0x8f989f, metalness: 0.5, roughness: 0.4 }), dark: new v.T.MeshStandardMaterial({ color: colorOf(g.kapakRenk && AP.renkHex(g.kapakRenk) || rh, v.T) || 0x3c4146, metalness: 0.5, roughness: 0.4 }) } : {}, ch ? { glass: new v.T.MeshStandardMaterial({ color: colorOf(ch, v.T), transparent: true, opacity: 0.5, metalness: 0.35, roughness: 0.05, side: v.T.DoubleSide, depthWrite: false }) } : {});
     const { W, H, dG, dD } = res;
     res.ax.forEach((x) => box(v, x - dG / 2, 0, -dD, dG, H, dD, M.alu));
     res.lv.forEach((y) => box(v, 0, y - dG / 2, -Math.min(dD, res.kD || dD), W, dG, Math.min(dD, res.kD || dD), M.alu));

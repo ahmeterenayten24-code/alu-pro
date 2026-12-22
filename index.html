@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buray ALU PRO</title>
-<meta name="claude:search" content="Alüminyum doğrama, kompozit kaset kaplama ve giydirme cephe imalat programı. Marka ve seri seçilip ölçü girilince görünüş çizimi, 3D model, kesim listesi, boy optimizasyonu, cam ve aksesuar listesi ile maliyet otomatik çıkar; DXF, CSV ve PDF imalat föyü alınır. Masaüstü uygulaması olarak kurulabilir.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e1012">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Buray ALU">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="top">
@@ -24,6 +22,7 @@
     <button role="tab" data-v="dog" aria-selected="true">Doğrama</button>
     <button role="tab" data-v="kmp">Kompozit kaplama</button>
     <button role="tab" data-v="gc">Giydirme cephe</button>
+    <button role="tab" data-v="atl">Atölye ve teklif</button>
     <button role="tab" data-v="lib">Profil kütüphanesi</button>
     <button role="tab" data-v="set">Fiyat ve ayarlar</button>
   </nav>
@@ -162,6 +161,9 @@
  </div>
 </section>
 
+<!-- ================= ATÖLYE VE TEKLİF ================= -->
+<section class="view" id="v-atl"></section>
+
 <!-- ================= KÜTÜPHANE ================= -->
 <section class="view" id="v-lib">
  <div class="info">Seri değerleri araştırma ajanlarının üretici sayfalarından topladığı verilerdir. <span class="badge katalog">katalog</span> üretici sayfasında açık yazıyor · <span class="badge kismi">kısmi</span> dolaylı kaynak, eksik alanlar var · <span class="badge varsayilan">varsayılan</span> atölye varsayımı. Boş alanlarda program genel varsayılanı kullanır ve uyarır. <b>Kesim düşümleri (bindirme, cam payı) üretici kesit kataloğundan girilmeden imalata geçme.</b></div>
@@ -189,21 +191,18 @@
 <div class="modal" id="mProj"><div class="card"><h3>Projeler <button class="btn sm" id="mKapat">Kapat</button></h3><div id="mList"></div></div></div>
 <div id="fy" aria-hidden="true"></div>
 
-<script src="./three.min.js"></script>
-<script src="./OrbitControls.js"></script>
-<script src="./data.js"></script>
-<script src="./core.js"></script>
-<script src="./dograma.js"></script>
-<script src="./cephe.js"></script>
-<script src="./view3d.js"></script>
-<script src="./app.js"></script>
-<script>
-// Çevrimdışı çalışma + yükleme düğmesi
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-let dp = null; const bi = document.getElementById('bInst');
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); dp = e; bi.hidden = false; bi.onclick = async () => { dp.prompt(); await dp.userChoice; dp = null; bi.hidden = true; }; });
-const iosSA = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-if (/iPhone|iPad/.test(navigator.userAgent) && !iosSA) { bi.hidden = false; bi.textContent = 'Telefona kur'; bi.onclick = () => window.AP.toast('Safari: Paylaş ⬆︎ → "Ana Ekrana Ekle"'); }
-</script>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="data.js"></script>
+<script src="katalog-veri.js"></script>
+<script src="ekler.js"></script>
+<script src="core.js"></script>
+<script src="dograma.js"></script>
+<script src="cephe.js"></script>
+<script src="view3d.js"></script>
+<script src="app.js"></script>
+<script src="atolye.js"></script>
+<script src="ankraj.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>

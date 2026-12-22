@@ -5,7 +5,7 @@
   AP.CAMLAR = [
     { ad: '4+16+4', t: 8 }, { ad: '4+16+4 Low-E', t: 8 }, { ad: '4+12+4', t: 8 }, { ad: '6+16+6', t: 12 }, { ad: '6+16+6 Low-E temperli', t: 12 },
     { ad: '44.2+16+6 lamine', t: 14.8 }, { ad: '4+16+4+16+4 üçlü', t: 12 }, { ad: '6 tek cam', t: 6 }, { ad: '8 temperli', t: 8 }, { ad: '10 temperli', t: 10 }
-  ];
+  ].concat(AP.CAM_EK || []);
   const AKS_AD = ['Kasa köşe takozu (gönye)', 'Kanat köşe takozu (gönye)', 'Kayıt bağlantı parçası', 'Cam takozu', 'Pencere menteşesi', 'Pencere kolu', 'Vasistas makas seti', 'Çift açılım aksesuar seti', 'Kapı menteşesi', 'Kapı kilidi', 'Kapı kolu takımı', 'Kapı kapatıcı (ops.)', 'Kanat contası (m)', 'Cam contası (m)', 'Sürme tekerleği', 'Sürme kilit/kol', 'Fırça conta (m)', 'Ray/kasa drenaj kapağı'];
   const PNAME = { kasaD: 'Kasa derinliği', kanatD: 'Kanat derinliği', kasaG: 'Kasa görünür genişlik', kanatG: 'Kanat görünür genişlik', kayitG: 'Kayıt görünür genişlik', bindirme: 'Kanat–kasa bindirmesi (her kenar)', kanatCam: 'Kanat camı farkı (cam − kanat iç)', sabitCam: 'Sabit cam farkı (cam − net açıklık)', citaG: 'Çıta yüksekliği', kayitPay: 'Kayıt kesim farkı', kapiKanatG: 'Kapı kanadı görünür genişlik', camMin: 'Cam kalınlığı min', camMax: 'Cam kalınlığı max', uf: 'Uf (W/m²K)', maxKanatW: 'Maks. kanat eni', maxKanatH: 'Maks. kanat boyu', maxKanatAgirlik: 'Maks. kanat ağırlığı (kg)', boy: 'Profil boyu (mm)', yanPay: 'Sürme kanat yan payı', ortaBindirme: 'Sürme orta bindirme', yukPay: 'Sürme kanat boy farkı', kasaAci: 'Kasa kesim açısı', kanatAci: 'Kanat kesim açısı', dikmeG: 'Dikme görünür genişlik', dikmeD: 'Dikme derinliği', kayitD: 'Kayıt derinliği', camBind: 'Cam kenar bindirmesi (her kenar)', dilatasyon: 'Dikme dilatasyonu', esikH: 'Eşik yüksekliği', kapiAltBosluk: 'Kapı kanadı alt boşluğu', citaAci: 'Çıta kesim açısı (45 / 90)', camTol: 'Cam toleransı (toplam)', kayitBaglanti: 'Ara kayıt bağlantısı (kertme / klips)', camYuvasi: 'Kanat cam yuvası (her kenar)', kasaCamYuvasi: 'Kasa/kayıt cam yuvası (her kenar)', camBosluk: 'Cam boşluğu (her kenar)', kasaIcTirnak: 'Kasa iç tırnak', kasaDisTirnak: 'Kasa dış tırnak', kanatIcTirnak: 'Kanat iç tırnak', kanatDisTirnak: 'Kanat dış tırnak', kasaFitilSira: 'Kasa fitili sıra sayısı', kanatFitilSira: 'Kanat fitili sıra sayısı', ortaConta: 'Orta conta (1 = var)', fitilFire: 'Fitil firesi (%)', birlesimAdaptorG: 'Birleşim adaptörü görünür genişlik', kanatYatayG: 'Sürme kanat yatay yüz', kenetG: 'Sürme kenet yüzü', kayitG: 'Kayıt görünür genişlik', kasetIc: 'Cam kaset içe çekme payı', kertmePayi: 'Ara kayıt kertme payı (her uç, mm)', etKalinligi: 'Profil et kalınlığı (mm)' };
   const FIELDS = {
@@ -37,7 +37,7 @@
   const seriler = () => { const base = AP.SERILER.map((s) => S.ozel[s.id] || s); const ek = Object.values(S.ozel).filter((o) => !AP.SERILER.some((s) => s.id === o.id)); return [...base, ...ek]; };
   const seriById = (id) => seriler().find((s) => s.id === id);
   const tipOK = (s, mod) => (mod === 'surme' ? s.tip === 'surme' : mod === 'giydirme' ? s.tip === 'giydirme' : s.tip === 'menteseli' || s.tip === 'kapi');
-  const camT = (ad) => (AP.CAMLAR.find((c) => c.ad === ad) || { t: 8 }).t;
+  const camT = (ad) => AP.camCam ? AP.camCam(ad) : (AP.CAMLAR.find((c) => c.ad === ad) || { t: 8 }).t;
   const syncSettings = () => { AP.settings.kerf = +S.set.kerf || 4; AP.settings.ucKesim = +S.set.uc || 10; };
 
   function fillSel(sel, items, val) { sel.innerHTML = items.map((i) => `<option value="${esc(i.v)}">${esc(i.t)}</option>`).join(''); if (items.some((i) => i.v === val)) sel.value = val; }
@@ -68,6 +68,7 @@
     fillSeriSel('d', p, p.mod);
     $('gridCard').hidden = p.mod === 'surme'; $('surCard').hidden = p.mod !== 'surme';
     renderGridEditor();
+    if (AP.loadMlz) AP.loadMlz(p);
   }
   function fillSeriSel(pre, o, mod) {
     const all = seriler().filter((s) => tipOK(s, mod));
@@ -121,7 +122,7 @@
   $('d_ray').onchange = (e) => { poz().ray = +e.target.value; renderAll(); };
 
   const RAL = { '9016': '#f1f0ea', '9010': '#f1ece1', '7016': '#383e42', '9005': '#0e0e10', '7035': '#c5c7c4', '8017': '#45322e', '9006': '#a1a1a0', '9007': '#878581', '7021': '#2f3234', '1015': '#e6d2b5' };
-  const renkHex = (r) => { const m = String(r || '').match(/\d{4}/); return m && RAL[m[0]] ? RAL[m[0]] : null; };
+  const renkHex = (r) => { if (AP.renkHex) return AP.renkHex(r); const m = String(r || '').match(/\d{4}/); return m && RAL[m[0]] ? RAL[m[0]] : null; };
 
   function calcPoz(p) { if (!(+p.W >= 300)) p.W = 300; if (!(+p.H >= 300)) p.H = 300; const s = seriById(p.seri) || { tip: p.mod === 'surme' ? 'surme' : 'menteseli', p: {} }; const res = AP.calcPoz({ ...p, camKalinlikToplam: camT(p.cam) }, s); res.seri = s; return res; }
   const stockOf = (s) => (code) => +(s?.p?.boy) || 6000;
@@ -160,13 +161,13 @@
     notes += A.eksik.length ? `<div class="notes" style="border-width:2px"><b style="font-size:15px">⛔ İMALATA HAZIR DEĞİL</b> — kesim ölçüsünü doğrudan etkileyen şu değerler üretici kataloğundan girilmedi: <ul>${A.eksik.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>Bu değerler <a href="#" data-go="lib">Profil kütüphanesi</a>nden girilene kadar kesim listesi ve föy <b>TASLAK</b> damgalıdır.</div>` : `<div class="info" style="border-color:#2f8f4e"><b style="color:#2f8f4e">✔ Kesim değerleri tam</b> — seri için zorunlu ölçüler girilmiş.</div>`;
     if (A.used.length) notes += `<div class="info"><b>Varsayılan kullanılan değerler</b> (${esc(seri.marka)} ${esc(seri.seri)} kataloğunda bulunamadı): ${A.used.map((u) => esc(PNAME[u] || u)).join(', ')}. Kesim ölçülerini imalattan önce <a href="#" data-go="lib">Profil kütüphanesi</a>nden üretici değerleriyle düzelt.</div>`;
     const camMax = +seri.p?.camMax, camMin = +seri.p?.camMin, ct = (AP.CAMLAR.find((c) => c.ad === p.cam) || {}).ad;
-    const camTotal = ct ? ct.split(/[+ ]/).filter((x) => /^\d/.test(x)).reduce((s, x) => s + parseFloat(x), 0) : 0;
+    const camTotal = AP.camPaket ? AP.camPaket(p.cam) : ct ? ct.split(/[+ ]/).filter((x) => /^\d/.test(x)).reduce((s, x) => s + parseFloat(x), 0) : 0;
     const warn = [...A.warn]; if (camMax && camTotal > camMax) warn.push(`Cam paketi ${camTotal} mm, seri en fazla ${camMax} mm alıyor.`); if (camMin && camTotal && camTotal < camMin) warn.push(`Cam paketi ${camTotal} mm, seri en az ${camMin} mm istiyor (çıta/conta uymaz).`);
     if (warn.length) notes += `<div class="notes"><b>Kontrol et</b><ul>${warn.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
     $('dNotes').innerHTML = notes;
     const pane = activePane('dSub');
     if (pane === 'ciz') $('dDraw').innerHTML = list.map((x) => AP.drawPoz(x.res, x.p)).join('<div class="mt"></div>');
-    if (pane === '3d') { if (!AP.v3Dograma('d3d', cur.res, { ...cur.p, renkHex: renkHex(cur.p.renk) })) $('d3d').insertAdjacentHTML('beforeend', '<p class="hint" style="top:10px">3D kitaplığı yüklenemedi</p>'); }
+    if (pane === '3d') { if (!AP.v3Dograma('d3d', cur.res, { ...cur.p, renkHex: renkHex(cur.p.renk), camHex: AP.camHex ? AP.camHex(cur.p.cam) : null })) $('d3d').insertAdjacentHTML('beforeend', '<p class="hint" style="top:10px">3D kitaplığı yüklenemedi</p>'); }
     if (pane === 'kes') $('dKes').innerHTML = AP.cutTable(A.cuts);
     if (pane === 'opt') $('dOpt').innerHTML = `<p style="font-size:13px;color:var(--mute);margin:0 0 8px">Testere payı ${AP.settings.kerf} mm, boy uçları ${AP.settings.ucKesim} mm temizleniyor. Taralı kısım artık.</p>` + AP.barsHtml(A.opt);
     if (pane === 'cam') $('dCam').innerHTML = camTable(A.glass);
@@ -206,7 +207,7 @@
     A.opt.forEach((g) => rows.push(['', g.profil, g.ad, g.boy, g.bars[0]?.stock || 6000, r1(g.boy * (g.bars[0]?.stock || 6000) / 1000 * (g.kgm || 0)).toString().replace('.', ','), renkler]));
     rows.push([], ['AKSESUAR / SARF', 'Kalem', 'Miktar']); Object.entries(A.acc).forEach(([k, v]) => rows.push(['', k, String(v).replace('.', ',')]));
     const cm = new Map(); A.glass.forEach((g) => { const o = cm.get(g.cam) || { adet: 0, m2: 0 }; o.adet += g.adet; o.m2 += g.w * g.h / 1e6 * g.adet; cm.set(g.cam, o); });
-    rows.push([], ['CAM', 'Tip', 'Adet', 'm²']); cm.forEach((o, k) => rows.push(['', k, o.adet, r1(o.m2).toString().replace('.', ',')]));
+    rows.push([], ['CAM', 'Tip', 'Adet', 'm²']); cm.forEach((o, k) => rows.push(['', k, o.adet, r1(o.m2).toString().replace('.', ',')])); if (AP.malzemeRows) AP.malzemeRows(S.pozlar).forEach((r) => rows.push(r));
     if (A.eksik.length) rows.unshift(['TASLAK - katalog degeri eksik: ' + A.eksik.join(' / ')]);
     AP.save(fname('csv', 'siparis_'), AP.csv(rows), 'text/csv'); };
   $('xJson').onclick = () => AP.save(fname('json', 'alupro_'), JSON.stringify(S, null, 1), 'application/json');
@@ -248,7 +249,7 @@
     $('kNotes').innerHTML = res.warn.length ? `<div class="notes"><b>Kontrol et</b><ul>${res.warn.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>` : '';
     const pane = activePane('kSub');
     if (pane === 'ciz') $('kDraw').innerHTML = AP.drawKompozit(res, k) + '<p style="font-size:12.5px;color:var(--mute)">Gri: tam kaset · kırmızı: kesik · sarı kesikli: yerinde ölçülecek · mavi kesikli: alt konstrüksiyon dikmeleri.</p>';
-    if (pane === '3d') AP.v3Kompozit('k3d', res, k);
+    if (pane === '3d') AP.v3Kompozit('k3d', res, { ...k, renkHex: AP.renkHex ? AP.renkHex(k.renk) : null });
     if (pane === 'tip') {
       kSel = Math.min(kSel, res.types.length - 1);
       $('kTip').innerHTML = `<div class="scroll"><table class="stack"><thead><tr><th>Tip</th><th>Görünür (mm)</th><th>Açınım (mm)</th><th>Adet</th><th>Durum</th><th>Kaset no</th></tr></thead><tbody>${res.types.map((t, i) => `<tr data-t="${i}" style="cursor:pointer;${i === kSel ? 'background:var(--pn2)' : ''}"><td><b>T${i + 1}</b></td><td>${esc(t.key)}</td><td>${Math.round(t.aw)}×${Math.round(t.ah)}</td><td class="n">${t.adet}</td><td>${esc(t.durum)}</td><td style="font-size:12px">${esc(t.nos.slice(0, 6).join(' '))}${t.nos.length > 6 ? '…' : ''}</td></tr>`).join('')}</tbody></table></div>`;
@@ -292,7 +293,7 @@
     $('cNotes').innerHTML = n;
     const pane = activePane('cSub');
     if (pane === 'ciz') $('cDraw').innerHTML = AP.drawCephe(res, G()) + '<p style="font-size:12.5px;color:var(--mute)">Kırmızı kesikli yatay çizgi: dikme ek yeri (dilatasyon). Hücre no: aks.sıra (soldan, alttan).</p>';
-    if (pane === '3d') AP.v3Cephe('c3d', res);
+    if (pane === '3d') AP.v3Cephe('c3d', res, G());
     if (pane === 'kes') $('cKes').innerHTML = AP.cutTable(cuts);
     if (pane === 'opt') $('cOpt').innerHTML = AP.barsHtml(opt);
     if (pane === 'cam') $('cCam').innerHTML = camTable(res.glass.map((g) => ({ ...g, cam: G().cam })));
@@ -340,7 +341,7 @@
     else if (tip === 'surme') h += `<div class="gcol"><b>Sürme pencere</b><div class="pf mt">${inp('W', 'Kasa dış en')}${inp('H', 'Kasa dış boy')}${inp('n', 'Kanat sayısı')}${inp('ob', 'Orta bindirme (katalog)')}${inp('kw', 'Kestiğin kanat eni')}${inp('kh', 'Kestiğin kanat boyu')}${inp('cw', 'Kanat camı eni')}</div></div>`;
     else h += `<div class="gcol"><b>Giydirme cephe</b><div class="pf mt">${inp('aks', 'Dikme aks aralığı')}${inp('cw', 'O açıklığa kestiğin cam eni')}</div></div>`;
     h += `<div class="presets mt"><button class="btn pri" id="klHesap">Hesapla ve seriye kaydet</button></div><div id="klSonuc" class="mt"></div>`;
-    $('lKal').innerHTML = h;
+    $('lKal').innerHTML = h; if (AP.libExtra) $('lKal').insertAdjacentHTML('beforeend', AP.libExtra(s));
   }
   $('lKal').addEventListener('click', (e) => {
     if (e.target.id !== 'klHesap') return; const s = seriById(lSel); if (!s) return;
@@ -411,12 +412,12 @@
   $('sAks').addEventListener('change', (e) => { S.fiyat.aks[e.target.dataset.aks] = num(e.target.value); persist(); });
 
   // ================= PDF FÖY =================
-  function loadScript(src) { return new Promise((ok, no) => { if ([...document.scripts].some((s) => s.src === src)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function loadScript(src) { return new Promise((ok, no) => { if ([...document.scripts].some((s) => s.src === src || s.src.endsWith('/' + src))) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   async function pdfFrom(html, name) {
     AP.toast('PDF hazırlanıyor…');
     try {
-      await loadScript(new URL('./html2canvas.min.js', location.href).href);
-      await loadScript(new URL('./jspdf.umd.min.js', location.href).href);
+      await loadScript('html2canvas.min.js');
+      await loadScript('jspdf.umd.min.js');
       const fy = $('fy'); fy.innerHTML = html; fy.style.colorScheme = 'light';
       const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const blocks = [...fy.querySelectorAll('.fyb')]; let y = 10, first = true;
@@ -436,7 +437,7 @@
   $('xPdf').onclick = () => {
     const list = S.pozlar.map((p) => ({ p, res: calcPoz(p) })), A = aggregate(list);
     let h = head('Doğrama imalat föyü') + (A.eksik.length ? `<div class="fyb" style="border:3px solid #e8251a;color:#e8251a;padding:10px;font-size:18px;font-weight:700">TASLAK — İMALATA HAZIR DEĞİL. Katalog değeri eksik: ${esc(A.eksik.join(' · '))}</div>` : '');
-    list.forEach(({ p, res }) => { h += `<div class="fyb"><h3>${esc(p.poz)} ${esc(p.ad)} — ${esc(res.seri.marka)} ${esc(res.seri.seri)} · ${p.W}×${p.H} · ${p.adet} adet · ${esc(p.cam)} ${p.renk ? '· ' + esc(p.renk) : ''}</h3>${AP.drawPoz(res, p)}</div><div class="fyb">${AP.cutTable(AP.mergeCuts(res.cuts))}</div>`; });
+    list.forEach(({ p, res }) => { h += `<div class="fyb"><h3>${esc(p.poz)} ${esc(p.ad)} — ${esc(res.seri.marka)} ${esc(res.seri.seri)} · ${p.W}×${p.H} · ${p.adet} adet · ${esc(p.cam)} ${p.renk ? '· ' + esc(p.renk) : ''}</h3>${AP.malzemeOzet ? '<p style="margin:0 0 6px;font-size:12px">' + esc(AP.malzemeOzet(p)) + '</p>' : ''}${AP.drawPoz(res, p)}</div><div class="fyb">${AP.cutTable(AP.mergeCuts(res.cuts))}</div>`; });
     h += `<div class="fyb"><h3>Toplam kesim listesi</h3>${AP.cutTable(A.cuts)}</div><div class="fyb"><h3>Boy optimizasyonu</h3>${AP.barsHtml(A.opt)}</div><div class="fyb"><h3>Cam siparişi</h3>${camTable(A.glass)}</div><div class="fyb"><h3>Aksesuar</h3>${accTable(A.acc)}</div>`;
     if (A.used.length) h += `<div class="fyb"><b>Not:</b> Şu değerler genel varsayılanla hesaplandı, üretici kataloğundan doğrula: ${esc(A.used.map((u) => PNAME[u] || u).join(', '))}</div>`;
     pdfFrom(h, fname('pdf', 'foy_'));
@@ -472,6 +473,8 @@
   $('mKapat').onclick = () => $('mProj').classList.remove('on');
   $('mProj').addEventListener('click', (e) => { if (e.target.id === 'mProj') $('mProj').classList.remove('on'); });
 
+  // Masaüstü kurulum
+  (async () => { try { const dk = await window.claude?.use?.('desktop'); const st = await dk?.install?.state?.(); const b = $('bInst'); if (st === 'available') { b.hidden = false; b.onclick = () => dk.install.request().catch(() => { }); } else if (st === 'installed' && dk.install.open) { b.hidden = false; b.textContent = 'Uygulamada aç'; b.onclick = () => dk.install.open(); } } catch (e) { } })();
 
   // ================= Genel =================
   function renderAll() {
@@ -480,7 +483,7 @@
   }
   function loadAllForms() { loadPozForm(); loadKmpForm(); loadGcForm(); loadSet(); renderSablon(); }
   function loadAll() { $('projAd').value = S.ad || ''; loadAllForms(); const t = $('tabs').querySelector(`[data-v=${S.tab || 'dog'}]`); for (const x of $('tabs').children) x.setAttribute('aria-selected', x === t); document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-' + (S.tab || 'dog'))); renderAll(); }
-  AP.renderAll = renderAll; AP.aggregate = aggregate; AP.calcPozUI = calcPoz;
+  AP.renderAll = renderAll; AP.curPoz = poz; AP.state = () => S; AP.pdfFrom = pdfFrom; AP.pdfHead = head; AP.fname = fname; AP.maliyetTop = (A) => { const al = A.kg * (+S.set.alkg || 0), cam = A.glass.reduce((s, g) => s + g.w * g.h / 1e6 * g.adet * (+S.fiyat.cam[g.cam] || 0), 0), aks = Object.entries(A.acc).reduce((s, [k, v]) => s + (+S.fiyat.aks[k] || 0) * (+v || 0), 0), isc = A.m2 * (+S.set.isc || 0); return { al, cam, aks, isc, top: al + cam + aks + isc }; }; AP.persist = persist; AP.aggregate = aggregate; AP.calcPozUI = calcPoz;
   // Sürüm yenilemesinde durumu geri yükle
   if (window.claude?.hot?.ready) window.claude.hot.ready((d) => { if (d && d.pozlar) { S = Object.assign(DEF(), d); } loadAll(); }); else loadAll();
 })(window.AP);
